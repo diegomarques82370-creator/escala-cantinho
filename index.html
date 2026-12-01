@@ -157,8 +157,12 @@ input[type=color].f{padding:4px;height:44px}
     <h2>Recado no rodapé do mural</h2>
     <textarea class="f" id="obs" data-f="obs" placeholder="ex.: Trocas de folga só com autorização da gerência."></textarea>
 
-    <h2>Usar no celular e no computador</h2>
-    <p class="hint">A escala fica salva no navegador de cada aparelho. Para levar para outro aparelho, salve o backup aqui e abra ele lá (por WhatsApp, e-mail ou Drive).</p>
+    <h2>Senha para salvar</h2>
+    <p class="hint">A escala fica salva online e aparece igual em todos os aparelhos. Qualquer um com o link vê, mas só salva quem sabe a senha.</p>
+    <div class="meta"><input class="f" id="novaPin" type="password" inputmode="numeric" maxlength="4" placeholder="Nova senha" style="width:150px" autocomplete="off"><button class="btn" data-act="trocapin">Trocar senha</button><button class="btn" data-act="sair">Sair deste aparelho</button></div>
+
+    <h2>Backup</h2>
+    <p class="hint">Uma cópia de segurança em arquivo, se quiser guardar ou voltar uma versão.</p>
     <div class="row" style="max-width:520px"><button class="btn" data-act="bkp">Salvar backup</button><button class="btn" data-act="imp">Abrir backup</button></div>
     <input type="file" id="fimp" accept=".json,application/json" hidden>
 
@@ -257,21 +261,37 @@ function render(){renderMain();renderAj()}
 const U=[];
 function snap(){U.push(JSON.stringify(S));if(U.length>60)U.shift();$('bUndo').disabled=false}
 function mut(fn,all){snap();fn();all?render():renderMain();save()}
-let db=null,ref=null,last=null,dirty=false,saving=false,again=false,tm=null,local=false;
+const API='https://script.google.com/macros/s/AKfycbwnHVjJadnvxBcuoggGgd9-3Q6K98jAivjOKeeWAlAPVp9pQ4K3LsoU5XGnbaPtYHR8fQ/exec';
+let PIN=null;try{PIN=localStorage.getItem('escalaPin')}catch(e){}
+let last=null,dirty=false,saving=false,again=false,tm=null,pediu=false,pend=false;
 function status(t,cls){const e=$('st');e.textContent=t;e.className='st '+(cls||'')}
 function cache(){try{localStorage.setItem('escala5x2',JSON.stringify(S))}catch(e){}}
-function save(){dirty=true;cache();if(!ref){status('Salvo neste aparelho','ok');return}
-  status('Salvando…');clearTimeout(tm);tm=setTimeout(flush,700)}
-async function flush(){if(!ref)return;if(saving){again=true;return}const j=JSON.stringify(S);if(j===last){dirty=false;status('Salvo','ok');return}saving=true;
-  try{await ref.set({json:j,at:Date.now()});last=j;if(j===JSON.stringify(S))dirty=false;status('Salvo','ok')}
-  catch(e){if(e&&e.code==='invalid_argument'){status('Somente leitura','warn')}else{status('Não salvou, tente de novo','warn');setTimeout(()=>{if(dirty)flush()},4000)}}
+function save(){dirty=true;cache();clearTimeout(tm);
+  if(!PIN){status('Só neste aparelho · toque para pôr a senha','warn');if(!pediu){pediu=true;if(sbg.hidden)askPin();else pend=true}return}
+  status('Salvando…');tm=setTimeout(flush,900)}
+async function post(o){const r=await fetch(API,{method:'POST',body:JSON.stringify(o)});return r.json()}
+async function flush(){if(!PIN)return;if(saving){again=true;return}const j=JSON.stringify(S);if(j===last){dirty=false;status('Salvo online','ok');return}saving=true;
+  try{const r=await post({pin:PIN,json:j});
+    if(r.ok){last=j;if(j===JSON.stringify(S))dirty=false;status('Salvo online','ok')}
+    else if(r.erro==='senha'){PIN=null;try{localStorage.removeItem('escalaPin')}catch(e){}status('Senha errada · não salvou online','warn');askPin()}
+    else status('Não salvou online','warn')}
+  catch(e){status('Sem internet · salvo neste aparelho','warn');setTimeout(()=>{if(dirty)flush()},8000)}
   finally{saving=false;if(again){again=false;flush()}}}
+async function pull(){if(dirty||saving)return;
+  try{const r=await (await fetch(API)).json();if(dirty||saving)return;
+    if(r.ok&&r.json&&r.json!==last){S=normalize(JSON.parse(r.json));last=r.json;cache();if(sbg.hidden)render();else renderMain()}
+    else if(r.ok&&!r.json&&PIN){dirty=true;flush();return}
+    if(!dirty)status(PIN?'Salvo online':'Online · toque para pôr a senha',PIN?'ok':'warn')}
+  catch(e){status('Sem internet · mostrando a cópia do aparelho','warn')}}
+function askPin(msg){openSh(`<h3>Senha para salvar</h3><p class="hint" style="margin:0">Digite a senha de 4 números para salvar a escala online. Ela fica guardada neste aparelho.</p>
+  <label>Senha<input class="f" id="pinIn" type="password" inputmode="numeric" maxlength="4" autocomplete="off" autofocus></label>${msg?`<p class="hint" style="margin:0;color:var(--red2)">${esc(msg)}</p>`:''}
+  <div class="row"><button class="btn" data-act="close">Agora não</button><button class="btn pri" data-act="pinok">Entrar</button></div>`)}
 
 /* ---------- sheets ---------- */
 let cur=null;
 const sbg=$('sbg'),sh=$('sh');
 function openSh(html){sh.innerHTML=html;sbg.hidden=false;const f=sh.querySelector('[autofocus]');if(f){f.focus();f.select&&f.select()}}
-function closeSh(){sbg.hidden=true;sh.innerHTML='';cur=null}
+function closeSh(){sbg.hidden=true;sh.innerHTML='';cur=null;if(pend){pend=false;askPin()}}
 sbg.addEventListener('click',e=>{if(e.target===sbg)closeSh()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sbg.hidden)closeSh()});
 function cellSh(){const{s,p,d}=cur,P=S.setores[s].pessoas[p],c=P.dias[d];
@@ -365,6 +385,12 @@ async function act(a,b){
   case'padd':mut(()=>S.pares.push(['','']),1);break;
   case'pdel':mut(()=>S.pares.splice(i,1),1);break;
   case'undo':if(!U.length)return;S=normalize(JSON.parse(U.pop()));render();save();closeSh();break;
+  case'pin':if(!PIN)askPin();break;
+  case'pinok':{const v=($('pinIn').value||'').trim();if(!/^[0-9]{4}$/.test(v)){askPin('A senha tem 4 números.');break}
+    b.disabled=true;try{const r=await post({acao:'checar',pin:v});if(r.ok){PIN=v;try{localStorage.setItem('escalaPin',v)}catch(e){}closeSh();toast('Pronto! Agora salva online.');if(dirty)flush();else pull()}else askPin('Senha errada.')}catch(e){askPin('Sem internet. Tente de novo.')}break}
+  case'trocapin':{const v=($('novaPin').value||'').trim();if(!/^[0-9]{4}$/.test(v)){toast('A nova senha tem que ter 4 números.');break}
+    if(!PIN){askPin();break}try{const r=await post({acao:'senha',pin:PIN,nova:v});if(r.ok){PIN=v;try{localStorage.setItem('escalaPin',v)}catch(e){}$('novaPin').value='';toast('Senha trocada. Use a nova nos outros aparelhos.')}else toast(r.erro==='senha'?'A senha atual deste aparelho está errada.':'Não deu para trocar.')}catch(e){toast('Sem internet.')}break}
+  case'sair':PIN=null;try{localStorage.removeItem('escalaPin')}catch(e){}status('Online · toque para pôr a senha','warn');toast('Senha removida deste aparelho.');break;
   case'print':window.print();break;
   case'zapgo':window.open('https://wa.me/?text='+encodeURIComponent(zapText()),'_blank');break;
   case'bkp':baixar('Backup escala Cantinho'+slug()+'.json',new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));toast('Backup salvo. Abra este arquivo no outro aparelho em "Abrir backup".');break;
@@ -411,7 +437,9 @@ document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.f)f
 /* ---------- start ---------- */
 render();status('Carregando…');
 setTimeout(()=>loadPdf().catch(()=>{}),1500);
-status('Salvo neste aparelho','ok');
+pull();setInterval(()=>{if(document.visibilityState==='visible')pull()},45000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pull()});
+$('st').dataset.act='pin';$('st').style.cursor='pointer';
 $('fimp').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const o=JSON.parse(await f.text());if(!o||!Array.isArray(o.setores))throw 0;mut(()=>{S=normalize(o)},1);toast('Escala carregada do backup.')}catch(x){toast('Esse arquivo não é um backup da escala.')}e.target.value=''});
 }
 </script>
