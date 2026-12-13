@@ -185,18 +185,18 @@ const tink=h=>{const[r,g,b]=rgb(h);return(.299*r+.587*g+.114*b)>150?'#1a1416':'#
 /* ---------- escala original (lida do ChatGPT) ---------- */
 function original(){
   const RAW=[
-    ['Cozinha',[['Laura','D D F F D D D'],['Dona Vilma','F F D D D D D'],['Carol','D F F D D D D'],['Heloísa','F F D N N N D'],['Cássia','F D F N N N D'],['Josiane','D F D F N N D']]],
-    ['Churrasqueira',[['Pablo','D F F D D D D'],['Jonathan','D F F D D D D'],['DVD','F D D F N N D'],['Safadão','F D F N N N D'],['Freelancer churrasqueira','- - FR FR - - -',1]]],
-    ['Salão',[['Wesley','D D F F D D D'],['Alex','F F D D D D D'],['Vitor Hugo','D F F D D D D'],['Pedro','D F D F N N D'],['Elise','F F D N N N D'],['Larissa','F D F N N N D']]],
-    ['Copa',[['Victoria','D F F D D D D'],['Apoio do salão','- - AP - - - -',1]]],
-    ['Caixa e gestão',[['João Victor','F D D F D D D'],['Genilton','D F F N N N D'],['Marize','F D F D D D D']]]];
+    ['Cozinha',[['Laura','T T F F T T T'],['Dona Vilma','F F T T T T T'],['Carol','T F F T T T T'],['Heloísa','F F T N N N T'],['Cássia','F T F N N N T'],['Josiane','T F T F N N T']]],
+    ['Churrasqueira',[['Pablo','T F F T T T T'],['Jonathan','T F F T T T T'],['DVD','F T T F N N T'],['Safadão','F T F N N N T'],['Freelancer churrasqueira','- - FR FR - - -',1]]],
+    ['Salão',[['Wesley','T T F F T T T'],['Alex','F F T T T T T'],['Vitor Hugo','T F F T T T T'],['Pedro','T F T F N N T'],['Elise','F F T N N N T'],['Larissa','F T F N N N T']]],
+    ['Copa',[['Victoria','T F F T T T T'],['Apoio do salão','- - AP - - - -',1]]],
+    ['Caixa e gestão',[['João Victor','F T T F T T T'],['Genilton','T F F N N N T'],['Marize','F T F T T T T']]]];
   const byName={};
   const setores=RAW.map(([nome,ps])=>({id:uid(),nome,pessoas:ps.map(([n,d,av])=>{const p={id:uid(),nome:n,fixo:!av,dias:d.split(' ')};byName[n]=p.id;return p})}));
   return{semana:'',meta:2,obs:'',
     dias:[['SEG',0],['TER',0],['QUA',0],['QUI',0],['SEX',1],['SÁB',1],['DOM',1]].map(([nome,s])=>({nome,semFolga:!!s})),
-    turnos:[{c:'D',nome:'Dia',hora:'08h–16h',cor:'#f2a93b',tipo:'trab'},{c:'N',nome:'Noite',hora:'16h–00h',cor:'#2d3a6b',tipo:'trab'},
-      {c:'F',nome:'Folga',hora:'',cor:'#c8102e',tipo:'folga'},{c:'AP',nome:'Apoio',hora:'',cor:'#6b7280',tipo:'trab'},
-      {c:'FR',nome:'Freelancer',hora:'',cor:'#0f766e',tipo:'trab'},{c:'-',nome:'Não se aplica',hora:'',cor:'#d9d3cd',tipo:'nada'}],
+    turnos:[{c:'T',nome:'Dia',hora:'08h–16h',cor:'#f2a93b',tipo:'trab'},{c:'N',nome:'Noite',hora:'16h–00h',cor:'#2d3a6b',tipo:'trab'},
+      {c:'F',nome:'Folga',hora:'',cor:'#1e9e4f',tipo:'folga'},{c:'AP',nome:'Apoio',hora:'',cor:'#6b7280',tipo:'trab'},
+      {c:'FR',nome:'Freelancer',hora:'',cor:'#7b4bb3',tipo:'trab'},{c:'-',nome:'Não se aplica',hora:'',cor:'#d9d3cd',tipo:'nada'}],
     setores,pares:[[byName['Laura'],byName['Heloísa']],[byName['Pablo'],byName['DVD']]]};
 }
 function normalize(s){
