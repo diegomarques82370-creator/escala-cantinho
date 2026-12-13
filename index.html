@@ -109,6 +109,27 @@ input[type=color].f{padding:4px;height:44px}
 .recado b{font:600 18px/1.3 Oswald,sans-serif;text-transform:uppercase;color:var(--red);letter-spacing:.04em;flex:none}
 .recado p{margin:0;font-size:19px;line-height:1.35;font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}
 .recado[hidden]{display:none}
+.tabs{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.tabs button{min-height:44px;padding:0 18px;border:0;background:var(--sf);font-weight:700;font-size:15px}
+.tabs button.on{background:var(--ink);color:var(--bg)}
+.mbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.mbar .mn{font:600 24px/1 Oswald,sans-serif;text-transform:uppercase;min-width:200px;text-align:center}
+.mbar .sp{flex:1}
+.vazio{border:2px dashed var(--line);border-radius:14px;padding:30px 18px;text-align:center;display:grid;gap:14px;justify-items:center;margin-bottom:14px}
+.vazio p{margin:0;color:var(--mut)}
+table.gm{min-width:0;width:max-content}
+.gm th,.gm td{padding:2px}
+.gm thead th{font:600 12px/1.15 Inter,sans-serif;min-width:38px;padding:6px 2px}
+.gm thead th b{display:block;font-size:14px}.gm thead th i{font-style:normal;font-size:10px;color:var(--mut)}
+.gm thead th.dm{background:light-dark(#fde3e7,#3a1a20)}.gm thead th.dm i{color:var(--red2);font-weight:700}
+.gm thead th.sf i{color:var(--red2)}
+.gm td.dm{background:light-dark(#fdf0f2,#24151a)}
+.gm .c{min-width:34px;height:36px;font-size:13px;border-radius:7px}
+.c.vz{background:transparent;color:var(--mut);box-shadow:none;border:1px dashed var(--line)}
+.gm .nm{width:170px}
+.gm tfoot td{font-size:10px}
+body.vm .only-sem{display:none!important}
+body:not(.vm) .only-mes{display:none!important}
 .ro .edit,.ro .del{display:none!important}
 .ro .ajs{display:none}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
@@ -116,7 +137,7 @@ input[type=color].f{padding:4px;height:44px}
 .tr .f.tt{grid-column:1/3}.wk{margin-left:0;width:100%}.wk input{flex:1;width:auto}
 .g .nm{width:128px}.pn{font-size:14px;padding:4px 6px}.pn em{display:none}.c{min-width:36px;font-size:14px}
 .pr{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}.pr span{display:none}}
-@page{size:A4 landscape;margin:8mm}@media print{body{zoom:.88}.recado{print-color-adjust:exact;-webkit-print-color-adjust:exact;margin-top:6px;padding:6px 12px;break-inside:avoid}.recado b{font-size:14px}.recado p{font-size:15px}.psem{display:block}.chk,.leg .chip span{}.toast,.sbg{display:none!important}.top{padding:8px 12px}h1{font-size:26px}.g{min-width:0;font-size:12px}.c{height:17px;font-size:10.5px;border-radius:4px;box-shadow:none}.sech{padding:3px 8px}.sech b{font-size:13px}.sech .n,.top .brand{font-size:10px}.leg{margin:4px 0}.chip{padding:1px 8px 1px 2px;font-size:11px}.chip i{height:18px;min-width:22px;font-size:10px}.g thead th{padding:3px 2px;font-size:12px}.pn{min-height:0;font-size:11px;padding:0 4px}.pn small{display:none}.pn em{display:none}.g th,.g td{padding:1px 2px}.chk{display:none}tfoot{display:none}.g .nm{position:static}.sech{position:static}.g thead th{position:static}.bar,.ajs,.add,.sb,.st{display:none!important}.scroll{border:0;overflow:visible}main{padding:0}
+@page{size:A4 landscape;margin:8mm}@media print{.mbar,.vazio,.tabs{display:none!important}table.gm{width:100%;table-layout:fixed}.gm thead th{min-width:0;padding:2px 0;font-size:8px}.gm thead th b{font-size:9px}.gm thead th i{font-size:7px}.gm .c{min-width:0;height:15px;font-size:8px;border-radius:3px}.gm .nm{width:28mm}.gm td{padding:1px}body{zoom:.88}.recado{print-color-adjust:exact;-webkit-print-color-adjust:exact;margin-top:6px;padding:6px 12px;break-inside:avoid}.recado b{font-size:14px}.recado p{font-size:15px}.psem{display:block}.chk,.leg .chip span{}.toast,.sbg{display:none!important}.top{padding:8px 12px}h1{font-size:26px}.g{min-width:0;font-size:12px}.c{height:17px;font-size:10.5px;border-radius:4px;box-shadow:none}.sech{padding:3px 8px}.sech b{font-size:13px}.sech .n,.top .brand{font-size:10px}.leg{margin:4px 0}.chip{padding:1px 8px 1px 2px;font-size:11px}.chip i{height:18px;min-width:22px;font-size:10px}.g thead th{padding:3px 2px;font-size:12px}.pn{min-height:0;font-size:11px;padding:0 4px}.pn small{display:none}.pn em{display:none}.g th,.g td{padding:1px 2px}.chk{display:none}tfoot{display:none}.g .nm{position:static}.sech{position:static}.g thead th{position:static}.bar,.ajs,.add,.sb,.st{display:none!important}.scroll{border:0;overflow:visible}main{padding:0}
 .c{print-color-adjust:exact;-webkit-print-color-adjust:exact}tr.sec th,.top{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
 </head>
@@ -127,17 +148,21 @@ input[type=color].f{padding:4px;height:44px}
   <div class="st" id="st">Carregando…</div>
 </header>
 <div class="bar">
+  <div class="tabs" role="tablist"><button data-act="view" data-v="sem" id="tSem" role="tab">Semanal</button><button data-act="view" data-v="mes" id="tMes" role="tab">Mensal</button></div>
   <button class="btn pri" data-act="pdf" id="bPdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></svg>Baixar PDF</button>
   <button class="btn" data-act="zap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>Copiar p/ WhatsApp</button>
   <button class="btn" data-act="print"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></svg>Imprimir</button>
   <button class="btn" data-act="zapgo">Enviar no WhatsApp</button>
   <button class="btn edit" data-act="undo" id="bUndo" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>Desfazer</button>
-  <label class="wk">Semana <input id="wk" data-f="semana" placeholder="ex.: 01/12 a 07/12" maxlength="40"></label>
+  <label class="wk only-sem">Semana <input id="wk" data-f="semana" placeholder="ex.: 01/12 a 07/12" maxlength="40"></label>
 </div>
 <main>
   <div id="chk" class="chk" role="status"></div>
   <div id="leg" class="leg"></div>
-  <div class="scroll"><table class="g" id="g"></table></div>
+  <div class="mbar only-mes"><button class="btn" data-act="mprev" aria-label="Mês anterior">‹</button><span class="mn" id="mnome"></span><button class="btn" data-act="mnext" aria-label="Próximo mês">›</button><span class="sp"></span><button class="btn edit" data-act="mfill" id="bFill">Preencher com a semanal</button><button class="del edit" data-act="mdel" id="bMdel">Apagar este mês</button></div>
+  <div class="vazio only-mes" id="mvazio" hidden><p>Este mês ainda não tem escala.</p><div class="row"><button class="btn pri edit" data-act="mfill">Preencher com a escala semanal</button><button class="btn edit" data-act="mblank">Começar em branco</button></div><p style="font-size:14px">"Preencher com a semanal" repete a escala da aba Semanal em todas as semanas do mês. Depois é só tocar nos dias para trocar.</p></div>
+  <div class="scroll only-sem"><table class="g" id="g"></table></div>
+  <div class="scroll only-mes" id="gmw"><table class="g gm" id="gm"></table></div>
   <div class="recado" id="recado" hidden><b>Recado</b><p id="recTxt"></p></div>
   <button class="btn add edit" data-act="sadd">+ Novo setor</button>
 
@@ -154,6 +179,7 @@ input[type=color].f{padding:4px;height:44px}
     <h2>Regras da conferência</h2>
     <div class="card">
       <div class="meta"><span>Folgas por semana para cada fixo</span><input class="f" type="number" min="0" max="7" data-f="meta" id="meta"></div>
+      <div class="meta"><span>Escala mensal: folgas de domingo por mês (mínimo)</span><input class="f" type="number" min="0" max="5" data-f="dommes" id="dommes"></div>
       <p class="hint" style="margin:6px 0 0">Duplas que não podem folgar no mesmo dia:</p>
       <div id="pl" style="display:grid;gap:8px"></div>
       <div><button class="btn" data-act="padd">+ Dupla</button></div>
@@ -197,7 +223,7 @@ function original(){
     ['Caixa e gestão',[['João Victor','F T T F T T T'],['Genilton','T F F N N N T'],['Marize','F T F T T T T']]]];
   const byName={};
   const setores=RAW.map(([nome,ps])=>({id:uid(),nome,pessoas:ps.map(([n,d,av])=>{const p={id:uid(),nome:n,fixo:!av,dias:d.split(' ')};byName[n]=p.id;return p})}));
-  return{semana:'',meta:2,obs:'',
+  return{semana:'',meta:2,obs:'',domMes:1,mensal:{},
     dias:[['SEG',0],['TER',0],['QUA',0],['QUI',0],['SEX',1],['SÁB',1],['DOM',1]].map(([nome,s])=>({nome,semFolga:!!s})),
     turnos:[{c:'T',nome:'Dia',hora:'08h–16h',cor:'#1e9e4f',tipo:'trab'},{c:'N',nome:'Noite',hora:'16h–00h',cor:'#2d3a6b',tipo:'trab'},
       {c:'F',nome:'Folga',hora:'',cor:'#c8102e',tipo:'folga'},{c:'AP',nome:'Apoio',hora:'',cor:'#6b7280',tipo:'trab'},
@@ -210,6 +236,8 @@ function normalize(s){
   r.dias=Array.isArray(s.dias)&&s.dias.length===7?s.dias.map(d=>({nome:String(d&&d.nome||''),semFolga:!!(d&&d.semFolga)})):o.dias;
   r.turnos=Array.isArray(s.turnos)&&s.turnos.length?s.turnos.map(t=>({c:String(t.c||'?').slice(0,3),nome:String(t.nome||''),hora:String(t.hora||''),cor:/^#[0-9a-f]{6}$/i.test(t.cor)?t.cor:'#888888',tipo:['trab','folga','nada'].includes(t.tipo)?t.tipo:'trab'})):o.turnos;
   r.setores=Array.isArray(s.setores)?s.setores.map(x=>({id:String(x.id||uid()),nome:String(x.nome||''),pessoas:(Array.isArray(x.pessoas)?x.pessoas:[]).map(p=>({id:String(p.id||uid()),nome:String(p.nome||''),fixo:p.fixo!==false,dias:Array.from({length:7},(_,k)=>String((p.dias||[])[k]??'-'))}))})):o.setores;
+  r.domMes=Number.isFinite(+s.domMes)?Math.max(0,Math.min(5,+s.domMes)):1;
+  r.mensal={};if(s.mensal&&typeof s.mensal==='object')for(const[k,v]of Object.entries(s.mensal)){if(!/^[0-9]{4}-[0-9]{2}$/.test(k)||!v||typeof v!=='object')continue;r.mensal[k]={};for(const[pid,str]of Object.entries(v))if(typeof str==='string')r.mensal[k][String(pid)]=str.slice(0,200)}
   r.pares=Array.isArray(s.pares)?s.pares.filter(p=>Array.isArray(p)&&p.length===2).map(p=>[String(p[0]),String(p[1])]):[];
   return r;
 }
@@ -236,9 +264,64 @@ function check(){
   return{iss,bad};
 }
 
+/* ---------- escala mensal ---------- */
+const MESES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const ymOf=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+const nomeMes=ym=>{const[y,m]=ym.split('-').map(Number);return MESES[m-1]+' '+y};
+const diasMes=ym=>{const[y,m]=ym.split('-').map(Number);const n=new Date(y,m,0).getDate();return Array.from({length:n},(_,i)=>new Date(y,m-1,i+1))};
+const wdi=d=>(d.getDay()+6)%7;
+const dm=d=>String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');
+const addM=(ym,k)=>{const[y,m]=ym.split('-').map(Number);return ymOf(new Date(y,m-1+k,1))};
+function getM(ym,pid){const n=diasMes(ym).length,s=S.mensal[ym]&&S.mensal[ym][pid],a=s?s.split(','):[];return Array.from({length:n},(_,k)=>a[k]??'')}
+function putM(ym,pid,arr){(S.mensal[ym]||(S.mensal[ym]={}))[pid]=arr.join(',')}
+const fromWeekly=(ym,p)=>diasMes(ym).map(d=>p.dias[wdi(d)]??'-');
+let VIEW='sem',MES=ymOf(new Date());
+try{const v=localStorage.getItem('escalaView');if(v==='mes')VIEW='mes';const m=localStorage.getItem('escalaMes');if(/^[0-9]{4}-[0-9]{2}$/.test(m||''))MES=m}catch(e){}
+if(location.hash==='#mensal')VIEW='mes';else if(location.hash==='#semanal')VIEW='sem';
+function checkMes(ym){
+  const iss=[],bad=new Set(),ds=diasMes(ym);if(!S.mensal[ym])return{iss,bad};
+  let vaz=0;
+  const semDom=[];
+  for(const p of people()){const a=getM(ym,p.id);vaz+=a.filter(c=>!c).length;if(!p.fixo)continue;
+    const sw=[];for(let k=0;k+6<ds.length;k++){if(wdi(ds[k])!==0)continue;const n=a.slice(k,k+7).filter(isF).length;if(n!==S.meta)sw.push(`${dm(ds[k])} a ${dm(ds[k+6])} (${n})`)}
+    if(sw.length){iss.push(`${p.nome}: semana com folgas diferente de ${S.meta} — ${sw.join('; ')}`);bad.add(p.id)}
+    const blk=ds.filter((d,k)=>isF(a[k])&&S.dias[wdi(d)].semFolga&&!(wdi(d)===6&&S.domMes>0)).map(dm);
+    if(blk.length){iss.push(`${p.nome} está de folga em dia sem folga: ${blk.join(', ')}`);bad.add(p.id)}
+    if(S.domMes>0){const nd=ds.filter((d,k)=>wdi(d)===6&&isF(a[k])).length;if(nd<S.domMes){semDom.push(p.nome);bad.add(p.id)}}}
+  if(semDom.length)iss.push(`Ainda sem ${S.domMes>1?S.domMes+' folgas':'folga'} de domingo no mês (${semDom.length}): ${semDom.join(', ')}`);
+  for(const[a,b]of S.pares){const A=pById(a),B=pById(b);if(!A||!B||A===B)continue;const x=getM(ym,a),y=getM(ym,b);
+    const k=ds.filter((d,i)=>isF(x[i])&&isF(y[i])).map(dm);if(k.length){iss.push(`${A.nome} e ${B.nome} folgam juntos em ${k.join(', ')}`);bad.add(a);bad.add(b)}}
+  if(vaz)iss.unshift(`${vaz} dia${vaz===1?'':'s'} ainda sem preencher (com ponto)`);
+  return{iss,bad};
+}
+function renderMes(){
+  const ym=MES,ds=diasMes(ym),has=!!S.mensal[ym];
+  $('mnome').textContent=nomeMes(ym);$('mvazio').hidden=has;$('gmw').hidden=!has;$('bFill').hidden=!has;$('bMdel').hidden=!has;
+  const ck=$('chk');
+  if(!has){ck.className='chk';ck.innerHTML=`<b>${esc(nomeMes(ym))}</b>Escolha como começar a escala deste mês.`;$('gm').innerHTML='';return}
+  const{iss,bad}=checkMes(ym);ck.className='chk'+(iss.length?' bad':'');
+  ck.innerHTML=iss.length?`<b>Atenção: ${iss.length} ${iss.length===1?'ponto':'pontos'} para ajustar</b><ul>${iss.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`
+    :`<b>Tudo certo</b>Cada fixo com ${S.meta} folgas por semana${S.domMes?`, pelo menos ${S.domMes} domingo de folga no mês`:''}${S.pares.length?' e nenhuma dupla folgando junto':''}.`;
+  const head=`<thead><tr><th class="nm">Colaborador</th>${ds.map(d=>{const w=wdi(d);return`<th class="${w===6?'dm':''}${S.dias[w].semFolga&&w!==6?' sf':''}"><b>${String(d.getDate()).padStart(2,'0')}</b><i>${esc(S.dias[w].nome.slice(0,3))}</i></th>`}).join('')}</tr></thead>`;
+  const body=S.setores.map((s,si)=>`<tr class="sec"><th colspan="${ds.length+1}"><div class="sech"><b>${esc(s.nome)}</b><span class="n">${s.pessoas.length} ${s.pessoas.length===1?'pessoa':'pessoas'}</span><button class="sb edit" data-act="padd1" data-s="${si}">+ Pessoa</button></div></th></tr>`+
+    s.pessoas.map((p,pi)=>{const a=getM(ym,p.id),nf=a.filter(isF).length,nd=ds.filter((d,k)=>wdi(d)===6&&isF(a[k])).length;
+      return`<tr class="${bad.has(p.id)?'bad':''}"><th class="nm"><button class="pn" data-act="ped" data-s="${si}" data-p="${pi}">${esc(p.nome||'Sem nome')}${p.fixo?'':'<small>avulso</small>'}<em>${nf} folgas${nd?' · '+nd+' dom':''}</em></button></th>${a.map((c,k)=>{const t=T(c),w=wdi(ds[k]);
+        return`<td class="${w===6?'dm':''}"><button class="c${!c?' vz':(!t||t.tipo==='nada'?' nada':'')}" style="--c:${t?t.cor:'#888'};--t:${t?tink(t.cor):'#fff'}" data-act="mcell" data-id="${esc(p.id)}" data-k="${k}" aria-label="${esc(p.nome)} ${dm(ds[k])}: ${esc(t?t.nome:(c||'vazio'))}">${c?esc(c):'·'}</button></td>`}).join('')}</tr>`}).join('')).join('');
+  const foot=`<tfoot><tr><th class="nm">Trabalhando</th>${ds.map((d,k)=>`<td>${S.turnos.filter(t=>t.tipo==='trab').map(t=>{const n=people().filter(p=>getM(ym,p.id)[k]===t.c).length;return n?`<div>${esc(t.c)} ${n}</div>`:''}).join('')||'-'}</td>`).join('')}</tr></tfoot>`;
+  $('gm').innerHTML=head+'<tbody>'+body+'</tbody>'+foot;
+}
+function setView(v){VIEW=v;try{localStorage.setItem('escalaView',v)}catch(e){}if(location.hash!==(v==='mes'?'#mensal':'#semanal'))history.replaceState(null,'',v==='mes'?'#mensal':'#semanal');renderMain()}
+window.addEventListener('hashchange',()=>{const v=location.hash==='#mensal'?'mes':'sem';if(v!==VIEW)setView(v)});
+
 /* ---------- render ---------- */
 let RO=false;
-function renderMain(){{const o=(S.obs||'').trim();$('recado').hidden=!o;$('recTxt').textContent=o;}$('psem').textContent=S.semana?'Semana: '+S.semana:'';
+function renderMain(){{const o=(S.obs||'').trim();$('recado').hidden=!o;$('recTxt').textContent=o;}
+  document.body.classList.toggle('vm',VIEW==='mes');$('tSem').classList.toggle('on',VIEW==='sem');$('tMes').classList.toggle('on',VIEW==='mes');
+  $('tSem').setAttribute('aria-selected',VIEW==='sem');$('tMes').setAttribute('aria-selected',VIEW==='mes');
+  $('leg').innerHTML=S.turnos.map(t=>`<span class="chip" style="--c:${t.tipo==='nada'?'var(--sf2)':t.cor};--t:${t.tipo==='nada'?'var(--mut)':tink(t.cor)}"><i>${esc(t.c)}</i>${esc(t.nome)}${t.hora?` <span>${esc(t.hora)}</span>`:''}</span>`).join('');
+  $('bUndo').disabled=!U.length;
+  if(VIEW==='mes'){$('psem').textContent=nomeMes(MES);renderMes();return}
+  $('psem').textContent=S.semana?'Semana: '+S.semana:'';
   const{iss,bad}=check(),fx=people().filter(p=>p.fixo).length,nf=S.dias.filter(d=>d.semFolga).map(d=>d.nome);
   const ck=$('chk');ck.className='chk'+(iss.length?' bad':'');
   ck.innerHTML=iss.length?`<b>Atenção: ${iss.length} ${iss.length===1?'ponto':'pontos'} para ajustar</b><ul>${iss.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`
@@ -254,7 +337,7 @@ function renderMain(){{const o=(S.obs||'').trim();$('recado').hidden=!o;$('recTx
   $('bUndo').disabled=!U.length;
 }
 function renderAj(){
-  $('wk').value=S.semana;$('meta').value=S.meta;$('obs').value=S.obs;
+  $('wk').value=S.semana;$('meta').value=S.meta;$('obs').value=S.obs;$('dommes').value=S.domMes;
   $('tl').innerHTML=S.turnos.map((t,i)=>`<div class="tr"><input class="f code" data-f="tc" data-i="${i}" value="${esc(t.c)}" maxlength="3" aria-label="Código"><input class="f" data-f="tn" data-i="${i}" value="${esc(t.nome)}" placeholder="Nome" aria-label="Nome do turno"><input class="f" data-f="th" data-i="${i}" value="${esc(t.hora)}" placeholder="Horário" aria-label="Horário"><select class="f tt" data-f="tt" data-i="${i}" aria-label="Tipo">${[['trab','Trabalho'],['folga','Conta como folga'],['nada','Vazio / não se aplica']].map(([v,l])=>`<option value="${v}"${t.tipo===v?' selected':''}>${l}</option>`).join('')}</select><input class="f" type="color" data-f="tcor" data-i="${i}" value="${esc(t.cor)}" aria-label="Cor"><button class="del" data-act="tdel" data-i="${i}">Excluir</button></div>`).join('');
   $('dl').innerHTML=S.dias.map((d,i)=>`<div><input class="f" data-f="dn" data-i="${i}" value="${esc(d.nome)}" maxlength="12" aria-label="Nome do dia"><label class="ck"><input type="checkbox" data-f="dsf" data-i="${i}"${d.semFolga?' checked':''}>Sem folga</label></div>`).join('');
   const opts=sel=>'<option value="">Escolha…</option>'+S.setores.map(s=>`<optgroup label="${esc(s.nome)}">${s.pessoas.map(p=>`<option value="${esc(p.id)}"${p.id===sel?' selected':''}>${esc(p.nome)}</option>`).join('')}</optgroup>`).join('');
@@ -302,6 +385,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sbg.hidden)closeSh
 function cellSh(){const{s,p,d}=cur,P=S.setores[s].pessoas[p],c=P.dias[d];
   openSh(`<h3>${esc(P.nome)} · ${esc(S.dias[d].nome)}</h3><div class="pick">${S.turnos.map(t=>`<button class="pk${t.tipo==='nada'?' nada':''}${t.c===c?' on':''}" style="--c:${t.cor};--t:${tink(t.cor)}" data-act="set" data-code="${esc(t.c)}"><b>${esc(t.c)}</b><span>${esc(t.nome)}${t.hora?' · '+esc(t.hora):''}</span></button>`).join('')}</div>
   <div class="row"><button class="btn" data-act="mv" data-v="-1"${d?'':' disabled'}>‹ ${esc(S.dias[d-1]?S.dias[d-1].nome:'')}</button><button class="btn" data-act="mv" data-v="1"${d<6?'':' disabled'}>${esc(S.dias[d+1]?S.dias[d+1].nome:'')} ›</button><button class="btn" data-act="close">Fechar</button></div>`)}
+function mcellSh(){const{ym,id,k}=cur,P=pById(id),ds=diasMes(ym),d=ds[k],c=getM(ym,id)[k];
+  const lab=x=>x?esc(S.dias[wdi(x)].nome.slice(0,3))+' '+dm(x):'';
+  openSh(`<h3>${esc(P.nome)} · ${lab(d)}</h3><div class="pick">${S.turnos.map(t=>`<button class="pk${t.tipo==='nada'?' nada':''}${t.c===c?' on':''}" style="--c:${t.cor};--t:${tink(t.cor)}" data-act="mset" data-code="${esc(t.c)}"><b>${esc(t.c)}</b><span>${esc(t.nome)}${t.hora?' · '+esc(t.hora):''}</span></button>`).join('')}</div>
+  <div class="row"><button class="btn" data-act="mmv" data-v="-1"${k?'':' disabled'}>‹ ${lab(ds[k-1])}</button><button class="btn" data-act="mmv" data-v="1"${k<ds.length-1?'':' disabled'}>${lab(ds[k+1])} ›</button><button class="btn" data-act="close">Fechar</button></div>`)}
 function pSh(focus){const{s,p}=cur,P=S.setores[s].pessoas[p];
   openSh(`<h3>Colaborador</h3><label>Nome<input class="f" data-f="pnome" value="${esc(P.nome)}" maxlength="40"${focus?' autofocus':''}></label>
   <label>Setor<select class="f" data-f="pset">${S.setores.map((x,i)=>`<option value="${i}"${i===s?' selected':''}>${esc(x.nome)}</option>`).join('')}</select></label>
@@ -323,6 +410,16 @@ function zapText(){
     for(const p of s.pessoas){const parts=S.turnos.filter(t=>t.tipo!=='nada').map(t=>{const d=S.dias.filter((_,k)=>p.dias[k]===t.c).map(x=>x.nome);return d.length?`${t.nome}: ${d.join(', ')}`:''}).filter(Boolean);
       if(parts.length)L.push(`• ${p.nome} — ${parts.join(' | ')}`)}}
   if(S.obs.trim())L.push('',`*RECADO:* ${S.obs.trim()}`);return L.join('\n')}
+
+function zapMes(ym){const ds=diasMes(ym);
+  const L=[`*ESCALA DO MÊS · ${nomeMes(ym).toUpperCase()}*`,'*CANTINHO DO CHURRASCO*',''];
+  const F=S.turnos.find(t=>t.tipo==='folga');
+  for(const s of S.setores){L.push('',`*${s.nome.toUpperCase()}*`);
+    for(const p of s.pessoas){const a=getM(ym,p.id),f=ds.filter((d,k)=>isF(a[k]));if(!f.length&&!p.fixo)continue;
+      const dom=f.filter(d=>wdi(d)===6).map(d=>d.getDate());
+      L.push(`• ${p.nome} — ${f.length?'folgas: '+f.map(d=>d.getDate()).join(', '):'sem folga no mês'}${dom.length?` (domingo: ${dom.join(', ')})`:''}`)}}
+  if(S.obs.trim())L.push('',`*RECADO:* ${S.obs.trim()}`);return L.join('\n')}
+const textoZap=()=>VIEW==='mes'?zapMes(MES):zapText();
 
 /* ---------- PDF ---------- */
 function loadJs(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
@@ -369,6 +466,51 @@ async function makePdf(){
   for(let i=1;i<=n;i++){doc.setPage(i);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(120,112,116);doc.text(tx('Atualizado em '+dt),W-M,H-6,{align:'right'})}
   return doc.output('blob')}
 
+async function makePdfMes(ym){
+  const J=await loadPdf(),doc=new J({orientation:'landscape',unit:'mm',format:'a4'});
+  const W=297,H=210,M=8,tx=s=>String(s).replace(/[–—]/g,'-').replace(/[^\x00-\xFF]/g,'');
+  const ds=diasMes(ym),n=ds.length,nmW=40,dW=(W-2*M-nmW)/n,ps=people();
+  const obs=(S.obs||'').trim();doc.setFont('helvetica','bold');doc.setFontSize(11);const oL=obs?doc.splitTextToSize(tx(obs),W-2*M-34):[];const oH=obs?Math.max(11,5.5+oL.length*5):0;
+  doc.setFontSize(7.5);const dl=ds.filter(d=>wdi(d)===6).map(d=>{const nm=ps.filter(p=>isF(getM(ym,p.id)[ds.indexOf(d)])).map(p=>p.nome);return nm.length?`Dom ${dm(d)}: ${nm.join(', ')}`:''}).filter(Boolean);
+  const dL=dl.length?doc.splitTextToSize(tx('Folga de domingo  ·  '+dl.join('   |   ')),W-2*M):[];const dH=dL.length?dL.length*3.6+2:0;
+  const units=ps.length+S.setores.filter(s=>s.pessoas.length).length*.75;
+  const rh=Math.max(4.2,Math.min(7.2,(H-24-9-9-oH-dH-10)/Math.max(units,1)));
+  const top=()=>{doc.setFillColor(18,16,18);doc.rect(0,0,W,18,'F');doc.setFillColor(200,16,46);doc.rect(0,18,W,1.2,'F');
+    doc.setFont('helvetica','bold');doc.setFontSize(14);doc.setTextColor(200,16,46);doc.text('CANTINHO',M,8.5);
+    const w=doc.getTextWidth('CANTINHO ');doc.setTextColor(255,255,255);doc.text('DO CHURRASCO',M+w,8.5);
+    doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.text('Escala de trabalho do mes',M,14);
+    doc.setFont('helvetica','bold');doc.setFontSize(16);doc.text(tx(nomeMes(ym).toUpperCase()),W-M,11.5,{align:'right'});
+    const y=22;doc.setFillColor(40,36,38);doc.rect(M,y,W-2*M,9,'F');doc.setTextColor(255,255,255);doc.setFontSize(8);doc.text('COLABORADOR',M+2,y+5.6);
+    ds.forEach((d,k)=>{const x=M+nmW+k*dW,w=wdi(d);if(w===6){doc.setFillColor(200,16,46);doc.rect(x,y,dW,9,'F')}
+      doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(8);doc.text(String(d.getDate()).padStart(2,'0'),x+dW/2,y+4,{align:'center'});
+      doc.setFont('helvetica','normal');doc.setFontSize(5.8);doc.text(tx(S.dias[w].nome.slice(0,3)),x+dW/2,y+7.4,{align:'center'})});
+    return y+9};
+  let y=top();
+  for(const s of S.setores){if(!s.pessoas.length)continue;
+    if(y+rh*1.75>H-12-oH-dH){doc.addPage();y=top()}
+    doc.setFillColor(18,16,18);doc.rect(M,y,W-2*M,rh*.75,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(7.5);doc.text(tx(s.nome.toUpperCase()),M+2,y+rh*.75/2+1.1);y+=rh*.75;
+    s.pessoas.forEach((p,i)=>{if(y+rh>H-12-oH-dH){doc.addPage();y=top()}
+      if(i%2){doc.setFillColor(245,242,239);doc.rect(M,y,W-2*M,rh,'F')}
+      doc.setTextColor(23,18,20);doc.setFont('helvetica','bold');doc.setFontSize(Math.min(9,rh*1.5));doc.text(tx(p.nome),M+2,y+rh/2+1.1,{maxWidth:nmW-3});
+      const a=getM(ym,p.id);
+      a.forEach((c,k)=>{const t=T(c),x=M+nmW+k*dW;
+        if(t&&t.tipo!=='nada'){const[r,g,b]=rgb(t.cor);doc.setFillColor(r,g,b);doc.roundedRect(x+.35,y+.45,dW-.7,rh-.9,.8,.8,'F');const[a1,b1,c1]=rgb(tink(t.cor));doc.setTextColor(a1,b1,c1)}
+        else doc.setTextColor(150,140,144);
+        doc.setFont('helvetica','bold');doc.setFontSize(Math.min(7.5,rh*1.25,dW*1.05));doc.text(tx(c||'.'),x+dW/2,y+rh/2+1,{align:'center'})});
+      y+=rh});
+    doc.setDrawColor(18,16,18);doc.setLineWidth(.4);doc.line(M,y,W-M,y);doc.setLineWidth(.15)}
+  let ly=y+5.5,lx=M;doc.setFontSize(8.5);
+  for(const t of S.turnos.filter(t=>t.tipo!=='nada')){const lab=tx(`${t.c} = ${t.nome}${t.hora?' ('+t.hora+')':''}`);const w=doc.getTextWidth(lab)+9;
+    if(lx+w>W-M){lx=M;ly+=5}const[r,g,b]=rgb(t.cor);doc.setFillColor(r,g,b);doc.roundedRect(lx,ly-3.2,4,4,.7,.7,'F');doc.setTextColor(23,18,20);doc.setFont('helvetica','normal');doc.text(lab,lx+5.5,ly);lx+=w}
+  if(dL.length){ly+=5;doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(60,52,56);doc.text(dL,M,ly,{lineHeightFactor:1.35});ly+=dH-3.6}
+  if(obs){let by=ly+3;if(by+oH>H-8){doc.addPage();top();by=36}
+    doc.setFillColor(255,244,194);doc.rect(M,by,W-2*M,oH,'F');doc.setDrawColor(200,16,46);doc.setLineWidth(.6);doc.rect(M,by,W-2*M,oH,'S');doc.setFillColor(200,16,46);doc.rect(M,by,3,oH,'F');
+    doc.setTextColor(200,16,46);doc.setFont('helvetica','bold');doc.setFontSize(11);doc.text('RECADO',M+6,by+7);
+    doc.setTextColor(23,18,20);doc.text(oL,M+29,by+7,{lineHeightFactor:1.25});doc.setLineWidth(.15)}
+  const np=doc.getNumberOfPages(),dt=new Date().toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  for(let i=1;i<=np;i++){doc.setPage(i);doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(120,112,116);doc.text(tx('Atualizado em '+dt),W-M,H-4,{align:'right'})}
+  return doc.output('blob')}
+
 /* ---------- capabilities ---------- */
 function baixar(nome,blob){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=nome;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
 const slug=()=>S.semana?' '+S.semana.replace(/[\/\\:*?"<>|]/g,'-'):'';
@@ -377,20 +519,28 @@ const slug=()=>S.semana?' '+S.semana.replace(/[\/\\:*?"<>|]/g,'-'):'';
 async function act(a,b){
   const si=+b.dataset.s,pi=+b.dataset.p,i=+b.dataset.i;
   switch(a){
+  case'view':setView(b.dataset.v);break;
+  case'mprev':case'mnext':MES=addM(MES,a==='mprev'?-1:1);try{localStorage.setItem('escalaMes',MES)}catch(e){}renderMain();break;
+  case'mfill':{const go=()=>{const ym=MES;mut(()=>{S.mensal[ym]={};people().forEach(p=>putM(ym,p.id,fromWeekly(ym,p)))});toast('Mês preenchido com a escala semanal. Toque nos dias para ajustar.')};if(S.mensal[MES])arm(b,go);else go();break}
+  case'mblank':{const ym=MES;mut(()=>{S.mensal[ym]={};people().forEach(p=>putM(ym,p.id,diasMes(ym).map(()=>'')))});break}
+  case'mdel':arm(b,()=>{const ym=MES;mut(()=>{delete S.mensal[ym]});toast('Escala do mês apagada. Use Desfazer se foi sem querer.')});break;
+  case'mcell':if(RO)return;cur={ym:MES,id:b.dataset.id,k:+b.dataset.k};mcellSh();break;
+  case'mset':{const{ym,id,k}=cur,code=b.dataset.code,n=diasMes(ym).length;mut(()=>{const x=getM(ym,id);x[k]=code;putM(ym,id,x)});if(k<n-1){cur.k=k+1;mcellSh()}else closeSh();break}
+  case'mmv':cur.k=Math.max(0,Math.min(diasMes(cur.ym).length-1,cur.k+ +b.dataset.v));mcellSh();break;
   case'cell':if(RO)return;cur={s:si,p:pi,d:+b.dataset.d};cellSh();break;
   case'set':{const{s,p,d}=cur,code=b.dataset.code;mut(()=>{S.setores[s].pessoas[p].dias[d]=code});if(d<6){cur.d=d+1;cellSh()}else closeSh();break}
   case'mv':cur.d=Math.max(0,Math.min(6,cur.d+ +b.dataset.v));cellSh();break;
   case'close':closeSh();break;
   case'ped':if(RO)return;cur={s:si,p:pi};pSh();break;
-  case'padd1':mut(()=>{const t=trab(),f=S.turnos.find(x=>x.tipo==='folga');S.setores[si].pessoas.push({id:uid(),nome:'Novo colaborador',fixo:true,dias:S.dias.map((d,k)=>f&&!d.semFolga&&k<S.meta?f.c:t.c)})},1);cur={s:si,p:S.setores[si].pessoas.length-1};pSh(1);break;
+  case'padd1':mut(()=>{const t=trab(),f=S.turnos.find(x=>x.tipo==='folga');const np={id:uid(),nome:'Novo colaborador',fixo:true,dias:S.dias.map((d,k)=>f&&!d.semFolga&&k<S.meta?f.c:t.c)};S.setores[si].pessoas.push(np);for(const ym of Object.keys(S.mensal))putM(ym,np.id,fromWeekly(ym,np))},1);cur={s:si,p:S.setores[si].pessoas.length-1};pSh(1);break;
   case'pmv':{const{s,p}=cur,L=S.setores[s].pessoas,q=p+ +b.dataset.v;if(q<0||q>=L.length)return;mut(()=>{[L[p],L[q]]=[L[q],L[p]]});cur.p=q;break}
-  case'prm':arm(b,()=>{const{s,p}=cur;mut(()=>{const[x]=S.setores[s].pessoas.splice(p,1);S.pares=S.pares.filter(r=>!r.includes(x.id))},1);closeSh();toast('Colaborador excluído. Use Desfazer se foi sem querer.')});break;
+  case'prm':arm(b,()=>{const{s,p}=cur;mut(()=>{const[x]=S.setores[s].pessoas.splice(p,1);S.pares=S.pares.filter(r=>!r.includes(x.id));for(const m of Object.values(S.mensal))delete m[x.id]},1);closeSh();toast('Colaborador excluído. Use Desfazer se foi sem querer.')});break;
   case'sed':cur={s:si};sSh();break;
   case'sadd':mut(()=>S.setores.push({id:uid(),nome:'Novo setor',pessoas:[]}),1);cur={s:S.setores.length-1};sSh(1);break;
   case'smv':{const{s}=cur,q=s+ +b.dataset.v;if(q<0||q>=S.setores.length)return;mut(()=>{[S.setores[s],S.setores[q]]=[S.setores[q],S.setores[s]]},1);cur.s=q;break}
-  case'srm':arm(b,()=>{const{s}=cur;mut(()=>{const ids=S.setores[s].pessoas.map(p=>p.id);S.setores.splice(s,1);S.pares=S.pares.filter(r=>!r.some(x=>ids.includes(x)))},1);closeSh();toast('Setor excluído. Use Desfazer se foi sem querer.')});break;
+  case'srm':arm(b,()=>{const{s}=cur;mut(()=>{const ids=S.setores[s].pessoas.map(p=>p.id);S.setores.splice(s,1);for(const m of Object.values(S.mensal))ids.forEach(x=>delete m[x]);S.pares=S.pares.filter(r=>!r.some(x=>ids.includes(x)))},1);closeSh();toast('Setor excluído. Use Desfazer se foi sem querer.')});break;
   case'tadd':mut(()=>{let c='T',n=2;while(T(c))c='T'+n++;S.turnos.push({c,nome:'Novo turno',hora:'',cor:'#8a5a2b',tipo:'trab'})},1);break;
-  case'tdel':arm(b,()=>{const t=S.turnos[i];if(S.turnos.length<2)return;mut(()=>{S.turnos.splice(i,1);const r=(S.turnos.find(x=>x.tipo==='nada')||S.turnos[0]).c;people().forEach(p=>p.dias=p.dias.map(c=>c===t.c?r:c))},1)});break;
+  case'tdel':arm(b,()=>{const t=S.turnos[i];if(S.turnos.length<2)return;mut(()=>{S.turnos.splice(i,1);const r=(S.turnos.find(x=>x.tipo==='nada')||S.turnos[0]).c;people().forEach(p=>p.dias=p.dias.map(c=>c===t.c?r:c));for(const m of Object.values(S.mensal))for(const k of Object.keys(m))m[k]=m[k].split(',').map(c=>c===t.c?r:c).join(',')},1)});break;
   case'padd':mut(()=>S.pares.push(['','']),1);break;
   case'pdel':mut(()=>S.pares.splice(i,1),1);break;
   case'undo':if(!U.length)return;S=normalize(JSON.parse(U.pop()));render();save();closeSh();break;
@@ -400,14 +550,14 @@ async function act(a,b){
   case'trocapin':{const v=($('novaPin').value||'').trim();if(!/^[0-9]{4}$/.test(v)){toast('A nova senha tem que ter 4 números.');break}
     if(!PIN){askPin();break}try{const r=await post({acao:'senha',pin:PIN,nova:v});if(r.ok){PIN=v;try{localStorage.setItem('escalaPin',v)}catch(e){}$('novaPin').value='';toast('Senha trocada. Use a nova nos outros aparelhos.')}else toast(r.erro==='senha'?'A senha atual deste aparelho está errada.':'Não deu para trocar.')}catch(e){toast('Sem internet.')}break}
   case'sair':PIN=null;try{localStorage.removeItem('escalaPin')}catch(e){}status('Online · toque para pôr a senha','warn');toast('Senha removida deste aparelho.');break;
-  case'print':window.print();break;
-  case'zapgo':window.open('https://wa.me/?text='+encodeURIComponent(zapText()),'_blank');break;
+  case'print':if(VIEW==='mes'&&!S.mensal[MES]){toast('Este mês ainda não tem escala.');break}window.print();break;
+  case'zapgo':if(VIEW==='mes'&&!S.mensal[MES]){toast('Este mês ainda não tem escala.');break}window.open('https://wa.me/?text='+encodeURIComponent(textoZap()),'_blank');break;
   case'bkp':baixar('Backup escala Cantinho'+slug()+'.json',new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));toast('Backup salvo. Abra este arquivo no outro aparelho em "Abrir backup".');break;
   case'imp':$('fimp').click();break;
   case'reset':arm(b,()=>{mut(()=>{S=original()},1);toast('Escala original restaurada.')});break;
-  case'zap':{const t=zapText();try{await navigator.clipboard.writeText(t);toast('Copiado! É só colar no grupo do WhatsApp.')}catch(e){openSh(`<h3>Copiar texto</h3><p class="hint" style="margin:0">Selecione tudo e copie:</p><textarea class="f" style="min-height:300px" readonly autofocus>${esc(t)}</textarea><button class="btn" data-act="close">Fechar</button>`)}break}
+  case'zap':{if(VIEW==='mes'&&!S.mensal[MES]){toast('Este mês ainda não tem escala.');break}const t=textoZap();try{await navigator.clipboard.writeText(t);toast('Copiado! É só colar no grupo do WhatsApp.')}catch(e){openSh(`<h3>Copiar texto</h3><p class="hint" style="margin:0">Selecione tudo e copie:</p><textarea class="f" style="min-height:300px" readonly autofocus>${esc(t)}</textarea><button class="btn" data-act="close">Fechar</button>`)}break}
   case'pdf':{const bt=$('bPdf');bt.disabled=true;const old=bt.lastChild.textContent;bt.lastChild.textContent='Gerando…';
-    try{const blob=await makePdf();baixar('Escala 5x2 Cantinho'+slug()+'.pdf',blob);toast('PDF baixado. É só imprimir e pregar no mural.')}
+    try{if(VIEW==='mes'&&!S.mensal[MES]){toast('Este mês ainda não tem escala.');break}const blob=VIEW==='mes'?await makePdfMes(MES):await makePdf();baixar(VIEW==='mes'?'Escala Cantinho '+nomeMes(MES)+'.pdf':'Escala 5x2 Cantinho'+slug()+'.pdf',blob);toast('PDF baixado. É só imprimir e pregar no mural.')}
     catch(e){toast('Não deu para gerar o PDF (precisa de internet na 1ª vez). Use o botão Imprimir.')}
     finally{bt.disabled=false;bt.lastChild.textContent=old}break}
   }
@@ -422,6 +572,7 @@ function field(t,ev){
   switch(f){
   case'semana':S.semana=v;renderMain();break;
   case'obs':S.obs=v;renderMain();break;
+  case'dommes':{const n=parseInt(v,10);if(isNaN(n))return;S.domMes=Math.max(0,Math.min(5,n));renderMain();break}
   case'meta':{const n=parseInt(v,10);if(isNaN(n))return;S.meta=Math.max(0,Math.min(7,n));renderMain();break}
   case'pnome':S.setores[cur.s].pessoas[cur.p].nome=v;renderMain();renderAj();break;
   case'pfixo':S.setores[cur.s].pessoas[cur.p].fixo=v;renderMain();break;
@@ -433,7 +584,7 @@ function field(t,ev){
   case'tt':S.turnos[i].tipo=v;renderMain();break;
   case'tc':{if(live)return;const o=S.turnos[i].c,n=v.trim().toUpperCase().slice(0,3);
     if(!n||S.turnos.some((x,k)=>k!==i&&x.c===n)){t.value=o;toast(n?'Já existe um turno com esse código.':'O código não pode ficar vazio.');return}
-    S.turnos[i].c=n;people().forEach(p=>p.dias=p.dias.map(c=>c===o?n:c));renderMain();break}
+    S.turnos[i].c=n;people().forEach(p=>p.dias=p.dias.map(c=>c===o?n:c));for(const m of Object.values(S.mensal))for(const k of Object.keys(m))m[k]=m[k].split(',').map(c=>c===o?n:c).join(',');renderMain();break}
   case'dn':S.dias[i].nome=v;renderMain();break;
   case'dsf':S.dias[i].semFolga=v;renderMain();break;
   case'pa':S.pares[i][0]=v;renderMain();break;
