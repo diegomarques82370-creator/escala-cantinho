@@ -161,8 +161,8 @@ body:not(.vm) .only-mes{display:none!important}
 <main>
   <div id="chk" class="chk" role="status"></div>
   <div id="leg" class="leg"></div>
-  <div class="mbar only-mes"><button class="btn" data-act="mprev" aria-label="Mês anterior">‹</button><span class="mn" id="mnome"></span><button class="btn" data-act="mnext" aria-label="Próximo mês">›</button><span class="sp"></span><button class="btn edit" data-act="mfill" id="bFill">Preencher com a semanal</button><button class="del edit" data-act="mdel" id="bMdel">Apagar este mês</button></div>
-  <div class="vazio only-mes" id="mvazio" hidden><p>Este mês ainda não tem escala.</p><div class="row"><button class="btn pri edit" data-act="mfill">Preencher com a escala semanal</button><button class="btn edit" data-act="mblank">Começar em branco</button></div><p style="font-size:14px">"Preencher com a semanal" repete a escala da aba Semanal em todas as semanas do mês. Depois é só tocar nos dias para trocar.</p></div>
+  <div class="mbar only-mes"><button class="btn" data-act="mprev" aria-label="Mês anterior">‹</button><span class="mn" id="mnome"></span><button class="btn" data-act="mnext" aria-label="Próximo mês">›</button><span class="sp"></span><button class="btn pri edit" data-act="rodizio">Rodízio automático</button><button class="btn edit" data-act="mfill" id="bFill">Preencher com a semanal</button><button class="del edit" data-act="mdel" id="bMdel">Apagar este mês</button></div>
+  <div class="vazio only-mes" id="mvazio" hidden><p>Este mês ainda não tem escala.</p><div class="row"><button class="btn pri edit" data-act="rodizio">Rodízio automático</button><button class="btn edit" data-act="mfill">Preencher com a escala semanal</button><button class="btn edit" data-act="mblank">Começar em branco</button></div><p style="font-size:14px">"Rodízio automático" troca as folgas entre as pessoas a cada mês e já coloca uma folga de domingo para cada um. "Preencher com a semanal" repete a escala da aba Semanal em todas as semanas do mês. Depois é só tocar nos dias para trocar.</p></div>
   <div class="scroll only-sem"><table class="g" id="g"></table></div>
   <div class="scroll only-mes" id="gmw"><table class="g gm" id="gm"></table></div>
   <div class="recado" id="recado" hidden><b>Recado</b><p id="recTxt"></p></div>
@@ -312,6 +312,61 @@ function renderMes(){
   const foot=`<tfoot><tr><th class="nm">Trabalhando</th>${ds.map((d,k)=>`<td>${S.turnos.filter(t=>t.tipo==='trab').map(t=>{const n=people().filter(p=>getM(ym,p.id)[k]===t.c).length;return n?`<div>${esc(t.c)} ${n}</div>`:''}).join('')||'-'}</td>`).join('')}</tr></tfoot>`;
   $('gm').innerHTML=head+'<tbody>'+body+'</tbody>'+foot;
 }
+/* ---------- rodízio automático ---------- */
+const mAbs=ym=>{const[y,m]=ym.split('-').map(Number);return y*12+m-1};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function codBase(p,k){const c=p.dias[k],t=T(c);if(t&&t.tipo==='trab')return c;
+  const g=x=>x>=3&&x<=5,cnt={};p.dias.forEach((x,i)=>{const tt=T(x);if(tt&&tt.tipo==='trab'&&g(i)===g(k))cnt[x]=(cnt[x]||0)+1});
+  let best=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];if(best)return best;
+  p.dias.forEach(x=>{const tt=T(x);if(tt&&tt.tipo==='trab')cnt[x]=(cnt[x]||0)+1});best=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];return best||trab().c}
+function planoRodizio(){
+  // duplas (Regras) do mesmo setor trocam entre si; o resto do setor gira em roda
+  const F=S.turnos.find(t=>t.tipo==='folga');const pl={duo:{},roda:[]};
+  for(const s of S.setores){const fx=s.pessoas.filter(p=>p.fixo),usado=new Set();
+    for(const[a,b]of S.pares){const A=fx.find(p=>p.id===a),B=fx.find(p=>p.id===b);if(A&&B&&!usado.has(a)&&!usado.has(b)){pl.duo[a]=b;pl.duo[b]=a;usado.add(a);usado.add(b)}}
+    const r=fx.filter(p=>!usado.has(p.id));if(r.length)pl.roda.push(r)}
+  return pl}
+function padroesMes(ma,pl){const r={};const fol=p=>p.dias.map((c,k)=>isF(c)?k:-1).filter(k=>k>=0&&k<6&&k!==4&&k!==5);
+  for(const p of people()){if(!p.fixo)continue;const par=pl.duo[p.id];r[p.id]=fol(ma%2&&par?pById(par):p)}
+  for(const g of pl.roda){const u=g.length;g.forEach((p,j)=>{r[p.id]=fol(g[(j+ma)%u])})}
+  return r}
+function domingosMes(ym,pl){const ds=diasMes(ym).filter(d=>wdi(d)===6),n=ds.length,ma=mAbs(ym),fx=people().filter(p=>p.fixo);
+  const slot=Array.from({length:n},()=>[]),cap=Math.ceil(fx.length/n);
+  const par=id=>[pl.duo[id],...S.pares.filter(x=>x.includes(id)).map(x=>x[0]===id?x[1]:x[0])].filter(Boolean);
+  fx.forEach((p,g)=>{const sec=S.setores.find(s=>s.pessoas.includes(p)),sz=sec.pessoas.filter(q=>q.fixo).length,sc=Math.max(1,Math.ceil(sz/n));
+    const ok=(k,strict)=>!slot[k].some(q=>par(p.id).includes(q.id))&&(!strict||(slot[k].length<cap&&slot[k].filter(q=>sec.pessoas.includes(q)).length<sc));
+    let k0=(g+ma)%n,k=-1;for(const strict of[true,false]){for(let i=0;i<n;i++){const kk=(k0+i)%n;if(ok(kk,strict)){k=kk;break}}if(k>=0)break}
+    if(k<0)k=k0;slot[k].push(p)});
+  const r={};slot.forEach((ps,k)=>ps.forEach(p=>r[p.id]=ds[k]));return r}
+function gerarRodizio(de,ate){
+  const pl=planoRodizio(),F=(S.turnos.find(t=>t.tipo==='folga')||{}).c;if(!F)return 0;
+  const[y0,m0]=de.split('-').map(Number),[y1,m1]=ate.split('-').map(Number);
+  const ini=new Date(y0,m0-1,1),fim=new Date(y1,m1,0);
+  // domingos de folga dos meses do intervalo e vizinhos
+  const domF={};for(let k=-1;mAbs(addM(de,k))<=mAbs(ate)+1;k++){const ym=addM(de,k),d=domingosMes(ym,pl);for(const[id,dt]of Object.entries(d))(domF[iso(dt)]||(domF[iso(dt)]=[])).push(id)}
+  const out={};const cache={};
+  let w=new Date(ini);w.setDate(w.getDate()-wdi(w));
+  while(w<=fim){const qui=new Date(w);qui.setDate(qui.getDate()+3);const ma=mAbs(ymOf(qui));const pad=cache[ma]||(cache[ma]=padroesMes(ma,pl));
+    const dom=new Date(w);dom.setDate(dom.getDate()+6);const naDom=new Set(domF[iso(dom)]||[]);
+    const offPorDia=k=>S.setores.map(s=>s.pessoas.filter(p=>p.fixo&&(pad[p.id]||[]).includes(k)).length);
+    for(const p of people()){
+      let fol=p.fixo?new Set(pad[p.id]||[]):null;
+      if(p.fixo&&naDom.has(p.id)){const si=S.setores.findIndex(s=>s.pessoas.includes(p));const lst=[...fol].sort((a,b)=>offPorDia(b)[si]-offPorDia(a)[si]||b-a);if(lst.length)fol.delete(lst[0]);fol.add(6)}
+      for(let k=0;k<7;k++){const d=new Date(w);d.setDate(d.getDate()+k);if(d<ini||d>fim)continue;
+        const c=p.fixo?(fol.has(k)?F:codBase(p,k)):(p.dias[k]??'-');
+        const ym=ymOf(d);((out[ym]||(out[ym]={}))[p.id]||(out[ym][p.id]=[]))[d.getDate()-1]=c}}
+    w.setDate(w.getDate()+7)}
+  for(const[ym,v]of Object.entries(out)){S.mensal[ym]={};for(const[id,a]of Object.entries(v))putM(ym,id,a)}
+  return Object.keys(out).length}
+function rodSh(){const de=MES,ate=MES.slice(0,4)+'-12';
+  openSh(`<h3>Rodízio automático</h3><p class="hint" style="margin:0">Monta a escala dos meses escolhidos a partir da aba Semanal:</p>
+  <ul class="hint" style="margin:0;padding-left:18px"><li>Quem está nas duplas (Ajustes › Regras) troca as folgas com a dupla todo mês.</li><li>O resto de cada setor gira as folgas entre si, mês a mês.</li><li>Cada fixo ganha uma folga de domingo por mês, e nessa semana fica com só mais uma folga.</li><li>Sexta e sábado ninguém fixo folga. Duplas nunca folgam juntas.</li></ul>
+  <div class="row"><label style="flex:1">De<input class="f" type="month" id="rDe" value="${de}"></label><label style="flex:1">Até<input class="f" type="month" id="rAte" value="${ate}"></label></div>
+  <p class="hint" style="margin:0" id="rAviso"></p>
+  <div class="row"><button class="btn" data-act="close">Cancelar</button><button class="btn pri" data-act="rodok">Gerar</button></div>`);
+  const av=()=>{const a=$('rDe').value,b=$('rAte').value;if(!a||!b)return;let n=0;for(let k=0;mAbs(addM(a,k))<=mAbs(b);k++)if(S.mensal[addM(a,k)])n++;$('rAviso').textContent=n?`Atenção: ${n} ${n===1?'mês já tem':'meses já têm'} escala e ${n===1?'vai ser substituído':'vão ser substituídos'}. Dá para voltar com Desfazer.`:''};
+  $('rDe').addEventListener('input',av);$('rAte').addEventListener('input',av);av()}
+
 function setView(v){VIEW=v;try{localStorage.setItem('escalaView',v)}catch(e){}if(location.hash!==(v==='mes'?'#mensal':'#semanal'))history.replaceState(null,'',v==='mes'?'#mensal':'#semanal');renderMain()}
 window.addEventListener('hashchange',()=>{const v=location.hash==='#mensal'?'mes':'sem';if(v!==VIEW)setView(v)});
 
@@ -524,6 +579,10 @@ async function act(a,b){
   case'view':setView(b.dataset.v);break;
   case'mprev':case'mnext':MES=addM(MES,a==='mprev'?-1:1);try{localStorage.setItem('escalaMes',MES)}catch(e){}renderMain();break;
   case'mfill':{const go=()=>{const ym=MES;mut(()=>{S.mensal[ym]={};people().forEach(p=>putM(ym,p.id,fromWeekly(ym,p)))});toast('Mês preenchido com a escala semanal. Toque nos dias para ajustar.')};if(S.mensal[MES])arm(b,go);else go();break}
+  case'rodizio':if(RO)return;rodSh();break;
+  case'rodok':{const a=$('rDe').value,z=$('rAte').value;if(!a||!z||mAbs(z)<mAbs(a)){toast('Escolha o mês inicial e o final.');break}
+    if(mAbs(z)-mAbs(a)>23){toast('Gere no máximo 24 meses de cada vez.');break}
+    let n=0;mut(()=>{n=gerarRodizio(a,z)});closeSh();if(mAbs(MES)<mAbs(a)||mAbs(MES)>mAbs(z)){MES=a;renderMain()}toast(`Rodízio gerado: ${n} ${n===1?'mês':'meses'}.`);break}
   case'mblank':{const ym=MES;mut(()=>{S.mensal[ym]={};people().forEach(p=>putM(ym,p.id,diasMes(ym).map(()=>'')))});break}
   case'mdel':arm(b,()=>{const ym=MES;mut(()=>{delete S.mensal[ym]});toast('Escala do mês apagada. Use Desfazer se foi sem querer.')});break;
   case'mcell':if(RO)return;cur={ym:MES,id:b.dataset.id,k:+b.dataset.k};mcellSh();break;
