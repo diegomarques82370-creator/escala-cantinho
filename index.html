@@ -105,6 +105,10 @@ input[type=color].f{padding:4px;height:44px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,30px);opacity:0;background:var(--blk);color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;z-index:30;max-width:92vw;transition:.25s;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .psem{display:none;font:600 18px/1 Oswald,sans-serif}
+.recado{margin-top:14px;display:flex;gap:14px;align-items:flex-start;background:#fff4c2;color:#1a1416;border:2px solid var(--red);border-left-width:10px;border-radius:12px;padding:14px 18px}
+.recado b{font:600 18px/1.3 Oswald,sans-serif;text-transform:uppercase;color:var(--red);letter-spacing:.04em;flex:none}
+.recado p{margin:0;font-size:19px;line-height:1.35;font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}
+.recado[hidden]{display:none}
 .ro .edit,.ro .del{display:none!important}
 .ro .ajs{display:none}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
@@ -112,7 +116,7 @@ input[type=color].f{padding:4px;height:44px}
 .tr .f.tt{grid-column:1/3}.wk{margin-left:0;width:100%}.wk input{flex:1;width:auto}
 .g .nm{width:128px}.pn{font-size:14px;padding:4px 6px}.pn em{display:none}.c{min-width:36px;font-size:14px}
 .pr{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}.pr span{display:none}}
-@page{size:A4 landscape;margin:8mm}@media print{.psem{display:block}.chk,.leg .chip span{}.toast,.sbg{display:none!important}.top{padding:8px 12px}h1{font-size:26px}.g{min-width:0;font-size:12px}.c{height:17px;font-size:10.5px;border-radius:4px;box-shadow:none}.sech{padding:3px 8px}.sech b{font-size:13px}.sech .n,.top .brand{font-size:10px}.leg{margin:4px 0}.chip{padding:1px 8px 1px 2px;font-size:11px}.chip i{height:18px;min-width:22px;font-size:10px}.g thead th{padding:3px 2px;font-size:12px}.pn{min-height:0;font-size:11px;padding:0 4px}.pn small{display:none}.pn em{display:none}.g th,.g td{padding:1px 2px}.chk{display:none}tfoot{display:none}.g .nm{position:static}.sech{position:static}.g thead th{position:static}.bar,.ajs,.add,.sb,.st{display:none!important}.scroll{border:0;overflow:visible}main{padding:0}
+@page{size:A4 landscape;margin:8mm}@media print{body{zoom:.88}.recado{print-color-adjust:exact;-webkit-print-color-adjust:exact;margin-top:6px;padding:6px 12px;break-inside:avoid}.recado b{font-size:14px}.recado p{font-size:15px}.psem{display:block}.chk,.leg .chip span{}.toast,.sbg{display:none!important}.top{padding:8px 12px}h1{font-size:26px}.g{min-width:0;font-size:12px}.c{height:17px;font-size:10.5px;border-radius:4px;box-shadow:none}.sech{padding:3px 8px}.sech b{font-size:13px}.sech .n,.top .brand{font-size:10px}.leg{margin:4px 0}.chip{padding:1px 8px 1px 2px;font-size:11px}.chip i{height:18px;min-width:22px;font-size:10px}.g thead th{padding:3px 2px;font-size:12px}.pn{min-height:0;font-size:11px;padding:0 4px}.pn small{display:none}.pn em{display:none}.g th,.g td{padding:1px 2px}.chk{display:none}tfoot{display:none}.g .nm{position:static}.sech{position:static}.g thead th{position:static}.bar,.ajs,.add,.sb,.st{display:none!important}.scroll{border:0;overflow:visible}main{padding:0}
 .c{print-color-adjust:exact;-webkit-print-color-adjust:exact}tr.sec th,.top{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
 </head>
@@ -134,6 +138,7 @@ input[type=color].f{padding:4px;height:44px}
   <div id="chk" class="chk" role="status"></div>
   <div id="leg" class="leg"></div>
   <div class="scroll"><table class="g" id="g"></table></div>
+  <div class="recado" id="recado" hidden><b>Recado</b><p id="recTxt"></p></div>
   <button class="btn add edit" data-act="sadd">+ Novo setor</button>
 
   <section class="ajs">
@@ -233,7 +238,7 @@ function check(){
 
 /* ---------- render ---------- */
 let RO=false;
-function renderMain(){$('psem').textContent=S.semana?'Semana: '+S.semana:'';
+function renderMain(){{const o=(S.obs||'').trim();$('recado').hidden=!o;$('recTxt').textContent=o;}$('psem').textContent=S.semana?'Semana: '+S.semana:'';
   const{iss,bad}=check(),fx=people().filter(p=>p.fixo).length,nf=S.dias.filter(d=>d.semFolga).map(d=>d.nome);
   const ck=$('chk');ck.className='chk'+(iss.length?' bad':'');
   ck.innerHTML=iss.length?`<b>Atenção: ${iss.length} ${iss.length===1?'ponto':'pontos'} para ajustar</b><ul>${iss.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`
@@ -317,7 +322,7 @@ function zapText(){
   for(const s of S.setores){L.push('',`*${s.nome.toUpperCase()}*`);
     for(const p of s.pessoas){const parts=S.turnos.filter(t=>t.tipo!=='nada').map(t=>{const d=S.dias.filter((_,k)=>p.dias[k]===t.c).map(x=>x.nome);return d.length?`${t.nome}: ${d.join(', ')}`:''}).filter(Boolean);
       if(parts.length)L.push(`• ${p.nome} — ${parts.join(' | ')}`)}}
-  if(S.obs)L.push('',S.obs);return L.join('\n')}
+  if(S.obs.trim())L.push('',`*RECADO:* ${S.obs.trim()}`);return L.join('\n')}
 
 /* ---------- PDF ---------- */
 function loadJs(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
@@ -327,7 +332,8 @@ async function makePdf(){
   const J=await loadPdf(),doc=new J({orientation:'landscape',unit:'mm',format:'a4'});
   const W=297,H=210,M=10,tx=s=>String(s).replace(/[–—]/g,'-').replace(/[^\x00-\xFF]/g,'');
   const rows=people().length,setW=36,nmW=58,dW=(W-2*M-setW-nmW)/7;
-  const rh=Math.max(5.6,Math.min(8.2,(H-30-10-26-S.setores.length*.4)/Math.max(rows,1)));
+  const obs=(S.obs||'').trim();doc.setFont('helvetica','bold');doc.setFontSize(12);const oL=obs?doc.splitTextToSize(tx(obs),W-2*M-36):[];const oH=obs?Math.max(12,6+oL.length*5.4):0;
+  const rh=Math.max(5.4,Math.min(8.2,(H-30-10-26-oH-S.setores.length*.4)/Math.max(rows,1)));
   const top=()=>{doc.setFillColor(18,16,18);doc.rect(0,0,W,20,'F');doc.setFillColor(200,16,46);doc.rect(0,20,W,1.4,'F');
     doc.setFont('helvetica','bold');doc.setFontSize(16);doc.setTextColor(200,16,46);doc.text('CANTINHO',M,10);
     const w=doc.getTextWidth('CANTINHO ');doc.setTextColor(255,255,255);doc.text('DO CHURRASCO',M+w,10);
@@ -355,7 +361,10 @@ async function makePdf(){
   let ly=Math.min(y+7,H-22),lx=M;doc.setFontSize(9);
   for(const t of S.turnos.filter(t=>t.tipo!=='nada')){const lab=tx(`${t.c} = ${t.nome}${t.hora?' ('+t.hora+')':''}`);const w=doc.getTextWidth(lab)+10;
     if(lx+w>W-M){lx=M;ly+=6}const[r,g,b]=rgb(t.cor);doc.setFillColor(r,g,b);doc.roundedRect(lx,ly-3.4,4.5,4.5,.8,.8,'F');doc.setTextColor(23,18,20);doc.setFont('helvetica','normal');doc.text(lab,lx+6,ly);lx+=w}
-  if(S.obs){doc.setFont('helvetica','bold');doc.setFontSize(9.5);doc.text(doc.splitTextToSize(tx(S.obs),W-2*M-60),M,ly+7)}
+  if(obs){let by=ly+5;if(by+oH>H-9){doc.addPage();top();by=34}
+    doc.setFillColor(255,244,194);doc.rect(M,by,W-2*M,oH,'F');doc.setDrawColor(200,16,46);doc.setLineWidth(.6);doc.rect(M,by,W-2*M,oH,'S');doc.setFillColor(200,16,46);doc.rect(M,by,3.2,oH,'F');
+    doc.setTextColor(200,16,46);doc.setFont('helvetica','bold');doc.setFontSize(12);doc.text('RECADO',M+7,by+7.6);
+    doc.setTextColor(23,18,20);doc.setFontSize(12);doc.text(oL,M+31,by+7.6,{lineHeightFactor:1.25});doc.setLineWidth(.15)}
   const n=doc.getNumberOfPages(),dt=new Date().toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
   for(let i=1;i<=n;i++){doc.setPage(i);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(120,112,116);doc.text(tx('Atualizado em '+dt),W-M,H-6,{align:'right'})}
   return doc.output('blob')}
@@ -412,7 +421,7 @@ function field(t,ev){
   if(sel)snap();
   switch(f){
   case'semana':S.semana=v;renderMain();break;
-  case'obs':S.obs=v;break;
+  case'obs':S.obs=v;renderMain();break;
   case'meta':{const n=parseInt(v,10);if(isNaN(n))return;S.meta=Math.max(0,Math.min(7,n));renderMain();break}
   case'pnome':S.setores[cur.s].pessoas[cur.p].nome=v;renderMain();renderAj();break;
   case'pfixo':S.setores[cur.s].pessoas[cur.p].fixo=v;renderMain();break;
