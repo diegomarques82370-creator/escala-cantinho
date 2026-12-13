@@ -194,8 +194,8 @@ function original(){
   const setores=RAW.map(([nome,ps])=>({id:uid(),nome,pessoas:ps.map(([n,d,av])=>{const p={id:uid(),nome:n,fixo:!av,dias:d.split(' ')};byName[n]=p.id;return p})}));
   return{semana:'',meta:2,obs:'',
     dias:[['SEG',0],['TER',0],['QUA',0],['QUI',0],['SEX',1],['SÁB',1],['DOM',1]].map(([nome,s])=>({nome,semFolga:!!s})),
-    turnos:[{c:'T',nome:'Dia',hora:'08h–16h',cor:'#f2a93b',tipo:'trab'},{c:'N',nome:'Noite',hora:'16h–00h',cor:'#2d3a6b',tipo:'trab'},
-      {c:'F',nome:'Folga',hora:'',cor:'#1e9e4f',tipo:'folga'},{c:'AP',nome:'Apoio',hora:'',cor:'#6b7280',tipo:'trab'},
+    turnos:[{c:'T',nome:'Dia',hora:'08h–16h',cor:'#1e9e4f',tipo:'trab'},{c:'N',nome:'Noite',hora:'16h–00h',cor:'#2d3a6b',tipo:'trab'},
+      {c:'F',nome:'Folga',hora:'',cor:'#c8102e',tipo:'folga'},{c:'AP',nome:'Apoio',hora:'',cor:'#6b7280',tipo:'trab'},
       {c:'FR',nome:'Freelancer',hora:'',cor:'#7b4bb3',tipo:'trab'},{c:'-',nome:'Não se aplica',hora:'',cor:'#d9d3cd',tipo:'nada'}],
     setores,pares:[[byName['Laura'],byName['Heloísa']],[byName['Pablo'],byName['DVD']]]};
 }
