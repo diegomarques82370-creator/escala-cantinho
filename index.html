@@ -131,6 +131,10 @@ table.gm{min-width:0;width:max-content}
 .gm .nm{width:170px}
 .gm tfoot td{font-size:10px}
 [hidden]{display:none!important}
+.gm thead th.fe,.g thead th.fe{background:#ffd23f;color:#1a1416;box-shadow:inset 0 -4px 0 #c8102e}.gm thead th.fe i,.g thead th.fe small{color:#1a1416!important;font-weight:800}
+.gm thead th.dm.fe{background:linear-gradient(180deg,#c8102e 55%,#ffd23f 55%);color:#fff}
+.ferl{margin-top:12px;background:#fff4c2;color:#1a1416;border-radius:12px;padding:10px 16px;font-size:15px;border:2px solid #ffd23f}.ferl b{font:600 16px/1.2 Oswald,sans-serif;text-transform:uppercase;margin-right:8px}.ferl span{white-space:nowrap;margin-right:14px}
+.fr{display:grid;grid-template-columns:150px minmax(0,1fr) 170px auto;gap:8px;align-items:center}@media(max-width:700px){.fr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 body:not(.wd) .wnav{display:none!important}
 body.wd .only-modelo{display:none!important}
 .g thead th small.dt{color:var(--mut);font-size:12px;font-weight:600}
@@ -146,7 +150,7 @@ body:not(.vm) .only-mes{display:none!important}
 .tr .f.tt{grid-column:1/3}.wk{margin-left:0;width:100%}.wk input{flex:1;width:auto}
 .g .nm{width:128px}.pn{font-size:14px;padding:4px 6px}.pn em{display:none}.c{min-width:36px;font-size:14px}
 .pr{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}.pr span{display:none}}
-@page{size:A4 landscape;margin:8mm}@media print{#wnota,.wbar{display:none!important}.gm th.dm,.gm td.dm,.gm .c{print-color-adjust:exact;-webkit-print-color-adjust:exact}.gm .c.df{box-shadow:inset 0 0 0 2px #ffd23f}.mbar,.vazio,.tabs{display:none!important}table.gm{width:100%;table-layout:fixed}.gm thead th{min-width:0;padding:2px 0;font-size:8px}.gm thead th b{font-size:9px}.gm thead th i{font-size:7px}.gm .c{min-width:0;height:15px;font-size:8px;border-radius:3px}.gm .nm{width:28mm}.gm td{padding:1px}body{zoom:.88}.recado{print-color-adjust:exact;-webkit-print-color-adjust:exact;margin-top:6px;padding:6px 12px;break-inside:avoid}.recado b{font-size:14px}.recado p{font-size:15px}.psem{display:block}.chk,.leg .chip span{}.toast,.sbg{display:none!important}.top{padding:8px 12px}h1{font-size:26px}.g{min-width:0;font-size:12px}.c{height:17px;font-size:10.5px;border-radius:4px;box-shadow:none}.sech{padding:3px 8px}.sech b{font-size:13px}.sech .n,.top .brand{font-size:10px}.leg{margin:4px 0}.chip{padding:1px 8px 1px 2px;font-size:11px}.chip i{height:18px;min-width:22px;font-size:10px}.g thead th{padding:3px 2px;font-size:12px}.pn{min-height:0;font-size:11px;padding:0 4px}.pn small{display:none}.pn em{display:none}.g th,.g td{padding:1px 2px}.chk{display:none}tfoot{display:none}.g .nm{position:static}.sech{position:static}.g thead th{position:static}.bar,.ajs,.add,.sb,.st{display:none!important}.scroll{border:0;overflow:visible}main{padding:0}
+@page{size:A4 landscape;margin:8mm}@media print{.ferl,.gm thead th.fe,.g thead th.fe{print-color-adjust:exact;-webkit-print-color-adjust:exact}.ferl{margin-top:4px;padding:4px 10px;font-size:11px}#wnota,.wbar{display:none!important}.gm th.dm,.gm td.dm,.gm .c{print-color-adjust:exact;-webkit-print-color-adjust:exact}.gm .c.df{box-shadow:inset 0 0 0 2px #ffd23f}.mbar,.vazio,.tabs{display:none!important}table.gm{width:100%;table-layout:fixed}.gm thead th{min-width:0;padding:2px 0;font-size:8px}.gm thead th b{font-size:9px}.gm thead th i{font-size:7px}.gm .c{min-width:0;height:15px;font-size:8px;border-radius:3px}.gm .nm{width:28mm}.gm td{padding:1px}body{zoom:.88}.recado{print-color-adjust:exact;-webkit-print-color-adjust:exact;margin-top:6px;padding:6px 12px;break-inside:avoid}.recado b{font-size:14px}.recado p{font-size:15px}.psem{display:block}.chk,.leg .chip span{}.toast,.sbg{display:none!important}.top{padding:8px 12px}h1{font-size:26px}.g{min-width:0;font-size:12px}.c{height:17px;font-size:10.5px;border-radius:4px;box-shadow:none}.sech{padding:3px 8px}.sech b{font-size:13px}.sech .n,.top .brand{font-size:10px}.leg{margin:4px 0}.chip{padding:1px 8px 1px 2px;font-size:11px}.chip i{height:18px;min-width:22px;font-size:10px}.g thead th{padding:3px 2px;font-size:12px}.pn{min-height:0;font-size:11px;padding:0 4px}.pn small{display:none}.pn em{display:none}.g th,.g td{padding:1px 2px}.chk{display:none}tfoot{display:none}.g .nm{position:static}.sech{position:static}.g thead th{position:static}.bar,.ajs,.add,.sb,.st{display:none!important}.scroll{border:0;overflow:visible}main{padding:0}
 .c{print-color-adjust:exact;-webkit-print-color-adjust:exact}tr.sec th,.top{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
 </head>
@@ -174,6 +178,7 @@ body:not(.vm) .only-mes{display:none!important}
   <p class="hint only-sem" id="wnota" hidden></p>
   <div class="scroll only-sem"><table class="g" id="g"></table></div>
   <div class="scroll only-mes" id="gmw"><table class="g gm" id="gm"></table></div>
+  <div class="ferl" id="ferl" hidden></div>
   <div class="recado" id="recado" hidden><b>Recado</b><p id="recTxt"></p></div>
   <button class="btn add edit" data-act="sadd">+ Novo setor</button>
 
@@ -198,6 +203,11 @@ body:not(.vm) .only-mes{display:none!important}
 
     <h2>Recado no rodapé do mural</h2>
     <textarea class="f" id="obs" data-f="obs" placeholder="ex.: Trocas de folga só com autorização da gerência."></textarea>
+
+    <h2>Feriados</h2>
+    <p class="hint">Aparecem destacados em amarelo na escala mensal, nas semanas com data, na impressão e no PDF. Não mudam as folgas.</p>
+    <div class="card" id="fl"></div>
+    <button class="btn add" data-act="fadd">+ Feriado</button>
 
     <h2>Senha para salvar</h2>
     <p class="hint">A escala fica salva online e aparece igual em todos os aparelhos. Qualquer um com o link vê, mas só salva quem sabe a senha.</p>
@@ -234,7 +244,7 @@ function original(){
     ['Caixa e gestão',[['João Victor','F T T F T T T'],['Genilton','T F F N N N T'],['Marize','F T F T T T T']]]];
   const byName={};
   const setores=RAW.map(([nome,ps])=>({id:uid(),nome,pessoas:ps.map(([n,d,av])=>{const p={id:uid(),nome:n,fixo:!av,dias:d.split(' ')};byName[n]=p.id;return p})}));
-  return{semana:'',meta:2,obs:'',domMes:1,mensal:{},
+  return{semana:'',meta:2,obs:'',domMes:1,mensal:{},feriados:[],
     dias:[['SEG',0],['TER',0],['QUA',0],['QUI',0],['SEX',1],['SÁB',1],['DOM',1]].map(([nome,s])=>({nome,semFolga:!!s})),
     turnos:[{c:'T',nome:'Dia',hora:'08h–16h',cor:'#1e9e4f',tipo:'trab'},{c:'N',nome:'Noite',hora:'16h–00h',cor:'#2d3a6b',tipo:'trab'},
       {c:'F',nome:'Folga',hora:'',cor:'#c8102e',tipo:'folga'},{c:'AP',nome:'Apoio',hora:'',cor:'#6b7280',tipo:'trab'},
@@ -248,6 +258,7 @@ function normalize(s){
   r.turnos=Array.isArray(s.turnos)&&s.turnos.length?s.turnos.map(t=>({c:String(t.c||'?').slice(0,3),nome:String(t.nome||''),hora:String(t.hora||''),cor:/^#[0-9a-f]{6}$/i.test(t.cor)?t.cor:'#888888',tipo:['trab','folga','nada'].includes(t.tipo)?t.tipo:'trab'})):o.turnos;
   r.setores=Array.isArray(s.setores)?s.setores.map(x=>({id:String(x.id||uid()),nome:String(x.nome||''),pessoas:(Array.isArray(x.pessoas)?x.pessoas:[]).map(p=>({id:String(p.id||uid()),nome:String(p.nome||''),fixo:p.fixo!==false,bloq:Array.isArray(p.bloq)?p.bloq.map(Number).filter(k=>k>=0&&k<7):[],dias:Array.from({length:7},(_,k)=>String((p.dias||[])[k]??'-'))}))})):o.setores;
   r.domMes=Number.isFinite(+s.domMes)?Math.max(0,Math.min(5,+s.domMes)):1;
+  r.feriados=Array.isArray(s.feriados)?s.feriados.filter(f=>f&&/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(f.d)).map(f=>({d:f.d,n:String(f.n||'Feriado').slice(0,60),t:['nacional','estadual','municipal','facultativo'].includes(f.t)?f.t:'nacional'})).sort((a,b)=>a.d<b.d?-1:1):[];
   r.mensal={};if(s.mensal&&typeof s.mensal==='object')for(const[k,v]of Object.entries(s.mensal)){if(!/^[0-9]{4}-[0-9]{2}$/.test(k)||!v||typeof v!=='object')continue;r.mensal[k]={};for(const[pid,str]of Object.entries(v))if(typeof str==='string')r.mensal[k][String(pid)]=str.slice(0,200)}
   r.pares=Array.isArray(s.pares)?s.pares.filter(p=>Array.isArray(p)&&p.length===2).map(p=>[String(p[0]),String(p[1])]):[];
   return r;
@@ -287,6 +298,8 @@ const addM=(ym,k)=>{const[y,m]=ym.split('-').map(Number);return ymOf(new Date(y,
 function getM(ym,pid){const n=diasMes(ym).length,s=S.mensal[ym]&&S.mensal[ym][pid],a=s?s.split(','):[];return Array.from({length:n},(_,k)=>a[k]??'')}
 function putM(ym,pid,arr){(S.mensal[ym]||(S.mensal[ym]={}))[pid]=arr.join(',')}
 const fromWeekly=(ym,p)=>diasMes(ym).map(d=>p.dias[wdi(d)]??'-');
+const TIPOF={nacional:'nacional',estadual:'estadual',municipal:'municipal',facultativo:'ponto facultativo'};
+const ferDe=d=>{const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');return (S.feriados||[]).find(f=>f.d===k)};
 const segDe=d=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-wdi(x));return x};
 const isoD=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 let SEMW=isoD(segDe(new Date()));
@@ -326,7 +339,7 @@ function renderMes(){
   const{iss,bad}=checkMes(ym);ck.className='chk'+(iss.length?' bad':'');
   ck.innerHTML=iss.length?`<b>Atenção: ${iss.length} ${iss.length===1?'ponto':'pontos'} para ajustar</b><ul>${iss.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`
     :`<b>Tudo certo</b>Cada fixo com ${S.meta} folgas por semana${S.domMes?`, pelo menos ${S.domMes} domingo de folga no mês`:''}${S.pares.length?' e nenhuma dupla folgando junto':''}.`;
-  const head=`<thead><tr><th class="nm">Colaborador</th>${ds.map(d=>{const w=wdi(d);return`<th class="${w===6?'dm':''}${S.dias[w].semFolga&&w!==6?' sf':''}"><b>${String(d.getDate()).padStart(2,'0')}</b><i>${esc(S.dias[w].nome.slice(0,3))}</i></th>`}).join('')}</tr></thead>`;
+  const head=`<thead><tr><th class="nm">Colaborador</th>${ds.map(d=>{const w=wdi(d);const fe=ferDe(d);return`<th class="${w===6?'dm':''}${S.dias[w].semFolga&&w!==6?' sf':''}${fe?' fe':''}"${fe?` title="${esc(fe.n)}"`:''}><b>${String(d.getDate()).padStart(2,'0')}</b><i>${fe?'FER':esc(S.dias[w].nome.slice(0,3))}</i></th>`}).join('')}</tr></thead>`;
   const body=S.setores.map((s,si)=>`<tr class="sec"><th colspan="${ds.length+1}"><div class="sech"><b>${esc(s.nome)}</b><span class="n">${s.pessoas.length} ${s.pessoas.length===1?'pessoa':'pessoas'}</span><button class="sb edit" data-act="padd1" data-s="${si}">+ Pessoa</button></div></th></tr>`+
     s.pessoas.map((p,pi)=>{const a=getM(ym,p.id),nf=a.filter(isF).length,nd=ds.filter((d,k)=>wdi(d)===6&&isF(a[k])).length;
       return`<tr class="${bad.has(p.id)?'bad':''}"><th class="nm"><button class="pn" data-act="ped" data-s="${si}" data-p="${pi}">${esc(p.nome||'Sem nome')}${p.fixo?'':'<small>avulso</small>'}<em>${nf} folgas${nd?' · '+nd+' dom':''}</em></button></th>${a.map((c,k)=>{const t=T(c),w=wdi(ds[k]);
@@ -405,6 +418,8 @@ window.addEventListener('hashchange',()=>{const v=location.hash==='#mensal'?'mes
 /* ---------- render ---------- */
 let RO=false;
 function renderMain(){{const o=(S.obs||'').trim();$('recado').hidden=!o;$('recTxt').textContent=o;}
+  {const ds=VIEW==='mes'?diasMes(MES):(SEMW?wDates():[]);const fs=ds.map(d=>[d,ferDe(d)]).filter(x=>x[1]);const el=$('ferl');el.hidden=!fs.length;
+   el.innerHTML=fs.length?`<b>${fs.length===1?'Feriado':'Feriados'}</b>`+fs.map(([d,f])=>`<span>${dm(d)} ${esc(S.dias[wdi(d)].nome.slice(0,3))} · ${esc(f.n)} <small>(${esc(TIPOF[f.t])})</small></span>`).join(''):''}
   document.body.classList.toggle('vm',VIEW==='mes');$('tSem').classList.toggle('on',VIEW==='sem');$('tMes').classList.toggle('on',VIEW==='mes');
   $('tSem').setAttribute('aria-selected',VIEW==='sem');$('tMes').setAttribute('aria-selected',VIEW==='mes');
   $('leg').innerHTML=S.turnos.map(t=>`<span class="chip" style="--c:${t.tipo==='nada'?'var(--sf2)':t.cor};--t:${t.tipo==='nada'?'var(--mut)':tink(t.cor)}"><i>${esc(t.c)}</i>${esc(t.nome)}${t.hora?` <span>${esc(t.hora)}</span>`:''}</span>`).join('');
@@ -419,7 +434,7 @@ function renderMain(){{const o=(S.obs||'').trim();$('recado').hidden=!o;$('recTx
   ck.innerHTML=iss.length?`<b>Atenção: ${iss.length} ${iss.length===1?'ponto':'pontos'} para ajustar</b><ul>${iss.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`
     :`<b>Tudo certo</b>${fx} fixos com ${S.meta} folgas cada${nf.length?`, ninguém de folga em ${esc(nf.join(', '))}`:''}${S.pares.length?' e nenhuma dupla folgando junto':''}.`;
   $('leg').innerHTML=S.turnos.map(t=>`<span class="chip" style="--c:${t.tipo==='nada'?'var(--sf2)':t.cor};--t:${t.tipo==='nada'?'var(--mut)':tink(t.cor)}"><i>${esc(t.c)}</i>${esc(t.nome)}${t.hora?` <span>${esc(t.hora)}</span>`:''}</span>`).join('');
-  const head=`<thead><tr><th class="nm">Colaborador</th>${S.dias.map((d,k)=>`<th class="${WD&&k===6?'wdom':''}">${esc(d.nome)}${WD?`<small class="dt">${dm(WD[k])}</small>`:(d.semFolga?'<small>sem folga</small>':'')}</th>`).join('')}</tr></thead>`;
+  const head=`<thead><tr><th class="nm">Colaborador</th>${S.dias.map((d,k)=>`<th class="${WD&&k===6?'wdom':''}${WD&&ferDe(WD[k])?' fe':''}">${esc(d.nome)}${WD?`<small class="dt">${dm(WD[k])}${ferDe(WD[k])?'<br>FERIADO':''}</small>`:(d.semFolga?'<small>sem folga</small>':'')}</th>`).join('')}</tr></thead>`;
   const body=S.setores.map((s,si)=>`<tr class="sec"><th colspan="8"><div class="sech"><b>${esc(s.nome)}</b><span class="n">${s.pessoas.length} ${s.pessoas.length===1?'pessoa':'pessoas'}</span><button class="sb edit" data-act="padd1" data-s="${si}">+ Pessoa</button><button class="sb edit" data-act="sed" data-s="${si}">Editar setor</button></div></th></tr>`+
     s.pessoas.map((p,pi)=>{const pd=dd(p),n=pd.filter(isF).length;
       return`<tr class="${bad.has(p.id)?'bad':''}"><th class="nm"><button class="pn" data-act="ped" data-s="${si}" data-p="${pi}">${esc(p.nome||'Sem nome')}${p.fixo?'':'<small>avulso</small>'}${p.fixo?`<em>${n}/${S.meta} folgas</em>`:''}</button></th>${pd.map((c,k)=>{const t=T(c);
@@ -429,6 +444,7 @@ function renderMain(){{const o=(S.obs||'').trim();$('recado').hidden=!o;$('recTx
   $('bUndo').disabled=!U.length;
 }
 function renderAj(){
+  $('fl').innerHTML=(S.feriados||[]).length?S.feriados.map((f,i)=>`<div class="fr"><input class="f" type="date" data-f="fd" data-i="${i}" value="${esc(f.d)}" aria-label="Data"><input class="f" data-f="fn" data-i="${i}" value="${esc(f.n)}" maxlength="60" aria-label="Nome do feriado"><select class="f" data-f="ft" data-i="${i}" aria-label="Tipo">${Object.entries(TIPOF).map(([v,l])=>`<option value="${v}"${f.t===v?' selected':''}>${l[0].toUpperCase()+l.slice(1)}</option>`).join('')}</select><button class="del" data-act="fdel" data-i="${i}">Excluir</button></div>`).join(''):'<p class="hint" style="margin:0">Nenhum feriado cadastrado.</p>';
   $('wk').value=S.semana;$('meta').value=S.meta;$('obs').value=S.obs;$('dommes').value=S.domMes;
   $('tl').innerHTML=S.turnos.map((t,i)=>`<div class="tr"><input class="f code" data-f="tc" data-i="${i}" value="${esc(t.c)}" maxlength="3" aria-label="Código"><input class="f" data-f="tn" data-i="${i}" value="${esc(t.nome)}" placeholder="Nome" aria-label="Nome do turno"><input class="f" data-f="th" data-i="${i}" value="${esc(t.hora)}" placeholder="Horário" aria-label="Horário"><select class="f tt" data-f="tt" data-i="${i}" aria-label="Tipo">${[['trab','Trabalho'],['folga','Conta como folga'],['nada','Vazio / não se aplica']].map(([v,l])=>`<option value="${v}"${t.tipo===v?' selected':''}>${l}</option>`).join('')}</select><input class="f" type="color" data-f="tcor" data-i="${i}" value="${esc(t.cor)}" aria-label="Cor"><button class="del" data-act="tdel" data-i="${i}">Excluir</button></div>`).join('');
   $('dl').innerHTML=S.dias.map((d,i)=>`<div><input class="f" data-f="dn" data-i="${i}" value="${esc(d.nome)}" maxlength="12" aria-label="Nome do dia"><label class="ck"><input type="checkbox" data-f="dsf" data-i="${i}"${d.semFolga?' checked':''}>Sem folga</label></div>`).join('');
@@ -531,7 +547,7 @@ async function makePdf(){
     if(semTxt()){doc.setFont('helvetica','bold');doc.setFontSize(13);doc.text(tx('Semana: '+semTxt()),W-M,12.5,{align:'right'})}
     let y=25;doc.setFillColor(40,36,38);doc.rect(M,y,W-2*M,8,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(9.5);
     doc.text('SETOR',M+2,y+5.4);doc.text('COLABORADOR',M+setW+2,y+5.4);
-    const WD=temSem()?wDates():null;S.dias.forEach((d,k)=>{const x=M+setW+nmW+k*dW+dW/2;if(WD){doc.text(tx(d.nome),x,y+3.6,{align:'center'});doc.setFontSize(7.5);doc.setFont('helvetica','normal');doc.text(dm(WD[k]),x,y+7.1,{align:'center'});doc.setFontSize(9.5);doc.setFont('helvetica','bold');return}doc.text(tx(d.nome),x,y+(d.semFolga?4.2:5.4),{align:'center'});if(d.semFolga){doc.setFontSize(6);doc.setFont('helvetica','normal');doc.text('sem folga',x,y+7,{align:'center'});doc.setFontSize(9.5);doc.setFont('helvetica','bold')}});
+    const WD=temSem()?wDates():null;S.dias.forEach((d,k)=>{const x=M+setW+nmW+k*dW+dW/2;if(WD){const fe=ferDe(WD[k]);if(fe){doc.setFillColor(255,210,63);doc.rect(x-dW/2,y,dW,8,'F');doc.setTextColor(26,20,22)}doc.text(tx(d.nome),x,y+3.6,{align:'center'});doc.setFontSize(7.5);doc.setFont('helvetica',fe?'bold':'normal');doc.text(dm(WD[k])+(fe?' FERIADO':''),x,y+7.1,{align:'center'});doc.setFontSize(9.5);doc.setFont('helvetica','bold');doc.setTextColor(255,255,255);return}doc.text(tx(d.nome),x,y+(d.semFolga?4.2:5.4),{align:'center'});if(d.semFolga){doc.setFontSize(6);doc.setFont('helvetica','normal');doc.text('sem folga',x,y+7,{align:'center'});doc.setFontSize(9.5);doc.setFont('helvetica','bold')}});
     return y+8};
   let y=top();
   for(const s of S.setores){if(!s.pessoas.length)continue;
@@ -565,7 +581,8 @@ async function makePdfMes(ym){
   const ds=diasMes(ym),n=ds.length,nmW=40,dW=(W-2*M-nmW)/n,ps=people();
   const obs=(S.obs||'').trim();doc.setFont('helvetica','bold');doc.setFontSize(11);const oL=obs?doc.splitTextToSize(tx(obs),W-2*M-34):[];const oH=obs?Math.max(11,5.5+oL.length*5):0;
   doc.setFontSize(7.5);const dl=ds.filter(d=>wdi(d)===6).map(d=>{const nm=ps.filter(p=>isF(getM(ym,p.id)[ds.indexOf(d)])).map(p=>p.nome);return nm.length?`Dom ${dm(d)}: ${nm.join(', ')}`:''}).filter(Boolean);
-  const dL=dl.length?doc.splitTextToSize(tx('Folga de domingo  ·  '+dl.join('   |   ')),W-2*M):[];const dH=dL.length?dL.length*3.6+2:0;
+  const fl=ds.map(d=>[d,ferDe(d)]).filter(x=>x[1]).map(([d,f])=>`${dm(d)} ${f.n} (${TIPOF[f.t]})`);
+  const dL=[...(fl.length?doc.splitTextToSize(tx('FERIADOS  ·  '+fl.join('   |   ')),W-2*M):[]),...(dl.length?doc.splitTextToSize(tx('Folga de domingo  ·  '+dl.join('   |   ')),W-2*M):[])];const dH=dL.length?dL.length*3.6+2:0;
   const units=ps.length+S.setores.filter(s=>s.pessoas.length).length*.75;
   const rh=Math.max(4.2,Math.min(7.2,(H-24-9-9-oH-dH-10)/Math.max(units,1)));
   const top=()=>{doc.setFillColor(18,16,18);doc.rect(0,0,W,18,'F');doc.setFillColor(200,16,46);doc.rect(0,18,W,1.2,'F');
@@ -574,9 +591,10 @@ async function makePdfMes(ym){
     doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.text('Escala de trabalho do mes',M,14);
     doc.setFont('helvetica','bold');doc.setFontSize(16);doc.text(tx(nomeMes(ym).toUpperCase()),W-M,11.5,{align:'right'});
     const y=22;doc.setFillColor(40,36,38);doc.rect(M,y,W-2*M,9,'F');doc.setTextColor(255,255,255);doc.setFontSize(8);doc.text('COLABORADOR',M+2,y+5.6);
-    ds.forEach((d,k)=>{const x=M+nmW+k*dW,w=wdi(d);if(w===6){doc.setFillColor(200,16,46);doc.rect(x,y,dW,9,'F')}
-      doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(8);doc.text(String(d.getDate()).padStart(2,'0'),x+dW/2,y+4,{align:'center'});
-      doc.setFont('helvetica','normal');doc.setFontSize(5.8);doc.text(tx(S.dias[w].nome.slice(0,3)),x+dW/2,y+7.4,{align:'center'})});
+    ds.forEach((d,k)=>{const x=M+nmW+k*dW,w=wdi(d),fe=ferDe(d);if(w===6){doc.setFillColor(200,16,46);doc.rect(x,y,dW,9,'F')}
+      if(fe){doc.setFillColor(255,210,63);doc.rect(x,w===6?y+5:y,dW,w===6?4:9,'F')}
+      doc.setTextColor(fe&&w!==6?26:255,fe&&w!==6?20:255,fe&&w!==6?22:255);doc.setFont('helvetica','bold');doc.setFontSize(8);doc.text(String(d.getDate()).padStart(2,'0'),x+dW/2,y+4,{align:'center'});
+      if(fe)doc.setTextColor(26,20,22);doc.setFont('helvetica',fe?'bold':'normal');doc.setFontSize(5.8);doc.text(fe?'FER':tx(S.dias[w].nome.slice(0,3)),x+dW/2,y+7.6,{align:'center'})});
     return y+9};
   let y=top();
   for(const s of S.setores){if(!s.pessoas.length)continue;
@@ -645,6 +663,8 @@ async function act(a,b){
   case'srm':arm(b,()=>{const{s}=cur;mut(()=>{const ids=S.setores[s].pessoas.map(p=>p.id);S.setores.splice(s,1);for(const m of Object.values(S.mensal))ids.forEach(x=>delete m[x]);S.pares=S.pares.filter(r=>!r.some(x=>ids.includes(x)))},1);closeSh();toast('Setor excluído. Use Desfazer se foi sem querer.')});break;
   case'tadd':mut(()=>{let c='T',n=2;while(T(c))c='T'+n++;S.turnos.push({c,nome:'Novo turno',hora:'',cor:'#8a5a2b',tipo:'trab'})},1);break;
   case'tdel':arm(b,()=>{const t=S.turnos[i];if(S.turnos.length<2)return;mut(()=>{S.turnos.splice(i,1);const r=(S.turnos.find(x=>x.tipo==='nada')||S.turnos[0]).c;people().forEach(p=>p.dias=p.dias.map(c=>c===t.c?r:c));for(const m of Object.values(S.mensal))for(const k of Object.keys(m))m[k]=m[k].split(',').map(c=>c===t.c?r:c).join(',')},1)});break;
+  case'fadd':mut(()=>{(S.feriados||(S.feriados=[])).push({d:isoD(new Date()),n:'Novo feriado',t:'municipal'})},1);break;
+  case'fdel':mut(()=>S.feriados.splice(i,1),1);break;
   case'padd':mut(()=>S.pares.push(['','']),1);break;
   case'pdel':mut(()=>S.pares.splice(i,1),1);break;
   case'undo':if(!U.length)return;S=normalize(JSON.parse(U.pop()));render();save();closeSh();break;
@@ -692,6 +712,9 @@ function field(t,ev){
     S.turnos[i].c=n;people().forEach(p=>p.dias=p.dias.map(c=>c===o?n:c));for(const m of Object.values(S.mensal))for(const k of Object.keys(m))m[k]=m[k].split(',').map(c=>c===o?n:c).join(',');renderMain();break}
   case'dn':S.dias[i].nome=v;renderMain();break;
   case'dsf':S.dias[i].semFolga=v;renderMain();break;
+  case'fd':if(!v)return;S.feriados[i].d=v;renderMain();break;
+  case'fn':S.feriados[i].n=v;renderMain();break;
+  case'ft':S.feriados[i].t=v;renderMain();break;
   case'pa':S.pares[i][0]=v;renderMain();break;
   case'pb':S.pares[i][1]=v;renderMain();break;
   default:return}
