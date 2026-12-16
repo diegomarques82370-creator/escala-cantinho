@@ -397,7 +397,7 @@ function gerarRodizio(de,ate){
   const ini=new Date(y0,m0-1,1),fim=new Date(y1,m1,0);
   // domingos de folga dos meses do intervalo e vizinhos
   const excl=new Set();for(const d of diasMes(de))if(wdi(d)===6&&d.getDate()<7){const seg=new Date(d);seg.setDate(seg.getDate()-6);if(seg<ini&&!S.mensal[ymOf(seg)])excl.add(iso(d))}
-  const domF={};for(let k=-1;mAbs(addM(de,k))<=mAbs(ate)+1;k++){const ym=addM(de,k),d=domingosMes(ym,pl,k===0?excl:null);for(const[id,dt]of Object.entries(d))(domF[iso(dt)]||(domF[iso(dt)]=[])).push(id)}
+  const domF={};if(S.domMes>0)for(let k=-1;mAbs(addM(de,k))<=mAbs(ate)+1;k++){const ym=addM(de,k),d=domingosMes(ym,pl,k===0?excl:null);for(const[id,dt]of Object.entries(d))(domF[iso(dt)]||(domF[iso(dt)]=[])).push(id)}
   const out={};const cache={};
   let w=new Date(ini);w.setDate(w.getDate()-wdi(w));
   while(w<=fim){const qui=new Date(w);qui.setDate(qui.getDate()+3);const ma=mAbs(ymOf(qui));const pad=cache[ma]||(cache[ma]=padroesMes(ma,pl));
@@ -437,7 +437,17 @@ function ajustarRegras(de,ate){
   while(w<=fim){const ds=Array.from({length:7},(_,k)=>{const d=new Date(w);d.setDate(d.getDate()+k);return d});
     if(ds.slice(0,4).every(d=>S.mensal[ymOf(d)])){const FS={};
       for(const p of people())if(p.fixo)FS[p.id]=new Set(ds.map((d,k)=>S.mensal[ymOf(d)]&&isF(getM(ymOf(d),p.id)[d.getDate()-1])?k:-1).filter(k=>k>=0));
-      const antes=JSON.stringify(Object.entries(FS).map(([k,v])=>[k,[...v].sort()]));reparar(FS,pl);
+      const antes=JSON.stringify(Object.entries(FS).map(([k,v])=>[k,[...v].sort()]));
+      const par=id=>[pl.duo[id],...S.pares.filter(x=>x.includes(id)).map(x=>x[0]===id?x[1]:x[0])].filter(Boolean);
+      for(const p of people()){if(!p.fixo||!FS[p.id])continue;const fs=FS[p.id];if(fs.size>S.meta+1)continue; // férias / semana especial
+        const ruins=[...fs].filter(k=>S.dias[k].semFolga&&!(k===6&&S.domMes>0)&&!ferDe(ds[k])&&S.mensal[ymOf(ds[k])]);
+        for(const k of ruins){fs.delete(k);
+          const ym=ymOf(ds[3]),pad={};diasMes(ym).forEach((d,i)=>{const w2=wdi(d);if(w2<4&&isF(getM(ym,p.id)[i]))pad[w2]=(pad[w2]||0)+1});
+          const s=secOf(p),offS=j=>s.pessoas.filter(q=>FS[q.id]&&FS[q.id].has(j)).length;
+          const cand=[0,1,2,3].filter(j=>!fs.has(j)&&!S.dias[j].semFolga&&!(p.bloq||[]).includes(j)&&!par(p.id).some(q=>FS[q]&&FS[q].has(j))&&S.mensal[ymOf(ds[j])]&&!ferDe(ds[j]))
+            .sort((a,b)=>(pad[b]||0)-(pad[a]||0)||offS(a)-offS(b));
+          if(cand.length)fs.add(cand[0])}}
+      reparar(FS,pl);
       if(JSON.stringify(Object.entries(FS).map(([k,v])=>[k,[...v].sort()]))!==antes){
         for(const p of people()){if(!p.fixo)continue;ds.forEach((d,k)=>{if(d<ini||d>fim||!S.mensal[ymOf(d)])return;const ym=ymOf(d),a=getM(ym,p.id),i=d.getDate()-1,eraF=isF(a[i]),vaiF=FS[p.id].has(k);
           if(eraF!==vaiF){a[i]=vaiF?F:codMes(ym,p.id,k);putM(ym,p.id,a);n++}})}}}
@@ -445,7 +455,7 @@ function ajustarRegras(de,ate){
   return n}
 function rodSh(){const de=MES,ate=MES.slice(0,4)+'-12';
   openSh(`<h3>Rodízio automático</h3><p class="hint" style="margin:0">Monta a escala dos meses escolhidos a partir da aba Semanal:</p>
-  <ul class="hint" style="margin:0;padding-left:18px"><li>Quem está nas duplas (Ajustes › Regras) troca as folgas com a dupla todo mês.</li><li>O resto de cada setor gira as folgas entre si, mês a mês.</li><li>Cada fixo ganha uma folga de domingo por mês, e nessa semana fica com só mais uma folga.</li><li>Sexta e sábado ninguém fixo folga. Duplas nunca folgam juntas.</li></ul>
+  <ul class="hint" style="margin:0;padding-left:18px"><li>Quem está nas duplas (Ajustes › Regras) troca as folgas com a dupla todo mês.</li><li>O resto de cada setor gira as folgas entre si, mês a mês.</li>${S.domMes>0?'<li>Cada fixo ganha uma folga de domingo por mês, e nessa semana fica com só mais uma folga.</li>':'<li>Sem folga no domingo: as 2 folgas ficam sempre de segunda a quinta.</li>'}<li>Sexta e sábado ninguém fixo folga. Duplas nunca folgam juntas.</li></ul>
   <div class="row"><label style="flex:1">De<input class="f" type="month" id="rDe" value="${de}"></label><label style="flex:1">Até<input class="f" type="month" id="rAte" value="${ate}"></label></div>
   <p class="hint" style="margin:0" id="rAviso"></p>
   <div class="row"><button class="btn" data-act="close">Cancelar</button><button class="btn" data-act="rodaj">Só ajustar às regras</button><button class="btn pri" data-act="rodok">Gerar</button></div>
