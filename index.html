@@ -131,6 +131,7 @@ table.gm{min-width:0;width:max-content}
 .gm .nm{width:170px}
 .gm tfoot td{font-size:10px}
 [hidden]{display:none!important}
+.pn small.oc{border-color:#7b4bb3;color:#7b4bb3}
 .gm thead th.fe,.g thead th.fe{background:#ffd23f;color:#1a1416;box-shadow:inset 0 -4px 0 #c8102e}.gm thead th.fe i,.g thead th.fe small{color:#1a1416!important;font-weight:800}
 .gm thead th.dm.fe{background:linear-gradient(180deg,#c8102e 55%,#ffd23f 55%);color:#fff}
 .ferl{margin-top:12px;background:#fff4c2;color:#1a1416;border-radius:12px;padding:10px 16px;font-size:15px;border:2px solid #ffd23f}.ferl b{font:600 16px/1.2 Oswald,sans-serif;text-transform:uppercase;margin-right:8px}.ferl span{white-space:nowrap;margin-right:14px}
@@ -150,7 +151,7 @@ body:not(.vm) .only-mes{display:none!important}
 .tr .f.tt{grid-column:1/3}.wk{margin-left:0;width:100%}.wk input{flex:1;width:auto}
 .g .nm{width:128px}.pn{font-size:14px;padding:4px 6px}.pn em{display:none}.c{min-width:36px;font-size:14px}
 .pr{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}.pr span{display:none}}
-@page{size:A4 landscape;margin:8mm}@media print{.ferl,.gm thead th.fe,.g thead th.fe{print-color-adjust:exact;-webkit-print-color-adjust:exact}.ferl{margin-top:4px;padding:4px 10px;font-size:11px}#wnota,.wbar{display:none!important}.gm th.dm,.gm td.dm,.gm .c{print-color-adjust:exact;-webkit-print-color-adjust:exact}.gm .c.df{box-shadow:inset 0 0 0 2px #ffd23f}.mbar,.vazio,.tabs{display:none!important}table.gm{width:100%;table-layout:fixed}.gm thead th{min-width:0;padding:2px 0;font-size:8px}.gm thead th b{font-size:9px}.gm thead th i{font-size:7px}.gm .c{min-width:0;height:15px;font-size:8px;border-radius:3px}.gm .nm{width:28mm}.gm td{padding:1px}body{zoom:.88}.recado{print-color-adjust:exact;-webkit-print-color-adjust:exact;margin-top:6px;padding:6px 12px;break-inside:avoid}.recado b{font-size:14px}.recado p{font-size:15px}.psem{display:block}.chk,.leg .chip span{}.toast,.sbg{display:none!important}.top{padding:8px 12px}h1{font-size:26px}.g{min-width:0;font-size:12px}.c{height:17px;font-size:10.5px;border-radius:4px;box-shadow:none}.sech{padding:3px 8px}.sech b{font-size:13px}.sech .n,.top .brand{font-size:10px}.leg{margin:4px 0}.chip{padding:1px 8px 1px 2px;font-size:11px}.chip i{height:18px;min-width:22px;font-size:10px}.g thead th{padding:3px 2px;font-size:12px}.pn{min-height:0;font-size:11px;padding:0 4px}.pn small{display:none}.pn em{display:none}.g th,.g td{padding:1px 2px}.chk{display:none}tfoot{display:none}.g .nm{position:static}.sech{position:static}.g thead th{position:static}.bar,.ajs,.add,.sb,.st{display:none!important}.scroll{border:0;overflow:visible}main{padding:0}
+@page{size:A4 landscape;margin:8mm}@media print{tr.oc{display:none!important}.ferl,.gm thead th.fe,.g thead th.fe{print-color-adjust:exact;-webkit-print-color-adjust:exact}.ferl{margin-top:4px;padding:4px 10px;font-size:11px}#wnota,.wbar{display:none!important}.gm th.dm,.gm td.dm,.gm .c{print-color-adjust:exact;-webkit-print-color-adjust:exact}.gm .c.df{box-shadow:inset 0 0 0 2px #ffd23f}.mbar,.vazio,.tabs{display:none!important}table.gm{width:100%;table-layout:fixed}.gm thead th{min-width:0;padding:2px 0;font-size:8px}.gm thead th b{font-size:9px}.gm thead th i{font-size:7px}.gm .c{min-width:0;height:15px;font-size:8px;border-radius:3px}.gm .nm{width:28mm}.gm td{padding:1px}body{zoom:.88}.recado{print-color-adjust:exact;-webkit-print-color-adjust:exact;margin-top:6px;padding:6px 12px;break-inside:avoid}.recado b{font-size:14px}.recado p{font-size:15px}.psem{display:block}.chk,.leg .chip span{}.toast,.sbg{display:none!important}.top{padding:8px 12px}h1{font-size:26px}.g{min-width:0;font-size:12px}.c{height:17px;font-size:10.5px;border-radius:4px;box-shadow:none}.sech{padding:3px 8px}.sech b{font-size:13px}.sech .n,.top .brand{font-size:10px}.leg{margin:4px 0}.chip{padding:1px 8px 1px 2px;font-size:11px}.chip i{height:18px;min-width:22px;font-size:10px}.g thead th{padding:3px 2px;font-size:12px}.pn{min-height:0;font-size:11px;padding:0 4px}.pn small{display:none}.pn em{display:none}.g th,.g td{padding:1px 2px}.chk{display:none}tfoot{display:none}.g .nm{position:static}.sech{position:static}.g thead th{position:static}.bar,.ajs,.add,.sb,.st{display:none!important}.scroll{border:0;overflow:visible}main{padding:0}
 .c{print-color-adjust:exact;-webkit-print-color-adjust:exact}tr.sec th,.top{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
 </head>
@@ -256,7 +257,7 @@ function normalize(s){
   const r={semana:String(s.semana||''),meta:Number.isFinite(+s.meta)?+s.meta:2,obs:String(s.obs||'')};
   r.dias=Array.isArray(s.dias)&&s.dias.length===7?s.dias.map(d=>({nome:String(d&&d.nome||''),semFolga:!!(d&&d.semFolga)})):o.dias;
   r.turnos=Array.isArray(s.turnos)&&s.turnos.length?s.turnos.map(t=>({c:String(t.c||'?').slice(0,3),nome:String(t.nome||''),hora:String(t.hora||''),cor:/^#[0-9a-f]{6}$/i.test(t.cor)?t.cor:'#888888',tipo:['trab','folga','nada'].includes(t.tipo)?t.tipo:'trab'})):o.turnos;
-  r.setores=Array.isArray(s.setores)?s.setores.map(x=>({id:String(x.id||uid()),nome:String(x.nome||''),min:Array.isArray(x.min)?Array.from({length:7},(_,k)=>{const v=x.min[k];return v===null||v===''||v===undefined||isNaN(+v)?null:Math.max(0,Math.min(50,+v))}):null,pessoas:(Array.isArray(x.pessoas)?x.pessoas:[]).map(p=>({id:String(p.id||uid()),nome:String(p.nome||''),fixo:p.fixo!==false,bloq:Array.isArray(p.bloq)?p.bloq.map(Number).filter(k=>k>=0&&k<7):[],fixas:Array.isArray(p.fixas)?p.fixas.map(Number).filter(k=>k>=0&&k<7):[],dias:Array.from({length:7},(_,k)=>String((p.dias||[])[k]??'-'))}))})):o.setores;
+  r.setores=Array.isArray(s.setores)?s.setores.map(x=>({id:String(x.id||uid()),nome:String(x.nome||''),min:Array.isArray(x.min)?Array.from({length:7},(_,k)=>{const v=x.min[k];return v===null||v===''||v===undefined||isNaN(+v)?null:Math.max(0,Math.min(50,+v))}):null,pessoas:(Array.isArray(x.pessoas)?x.pessoas:[]).map(p=>({id:String(p.id||uid()),nome:String(p.nome||''),fixo:p.fixo!==false,bloq:Array.isArray(p.bloq)?p.bloq.map(Number).filter(k=>k>=0&&k<7):[],fixas:Array.isArray(p.fixas)?p.fixas.map(Number).filter(k=>k>=0&&k<7):[],oculto:!!p.oculto,dias:Array.from({length:7},(_,k)=>String((p.dias||[])[k]??'-'))}))})):o.setores;
   r.domMes=Number.isFinite(+s.domMes)?Math.max(0,Math.min(5,+s.domMes)):1;
   r.feriados=Array.isArray(s.feriados)?s.feriados.filter(f=>f&&/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(f.d)).map(f=>({d:f.d,n:String(f.n||'Feriado').slice(0,60),t:['nacional','estadual','municipal','facultativo'].includes(f.t)?f.t:'nacional'})).sort((a,b)=>a.d<b.d?-1:1):[];
   r.mensal={};if(s.mensal&&typeof s.mensal==='object')for(const[k,v]of Object.entries(s.mensal)){if(!/^[0-9]{4}-[0-9]{2}$/.test(k)||!v||typeof v!=='object')continue;r.mensal[k]={};for(const[pid,str]of Object.entries(v))if(typeof str==='string')r.mensal[k][String(pid)]=str.slice(0,200)}
@@ -274,6 +275,7 @@ const isF=c=>{const t=T(c);return!!t&&t.tipo==='folga'};
 const people=()=>S.setores.flatMap(s=>s.pessoas);
 const pById=id=>people().find(p=>p.id===id);
 const trab=()=>S.turnos.find(t=>t.tipo==='trab')||S.turnos[0];
+const vis=s=>s.pessoas.filter(p=>!p.oculto);
 const ehTrab=c=>{const t=T(c);return!!t&&t.tipo==='trab'};
 const secOf=p=>S.setores.find(s=>s.pessoas.includes(p));
 function minIss(lista,nomeDia){/* lista: [{s, k, n}] */return lista}
@@ -349,7 +351,7 @@ function renderMes(){
   const head=`<thead><tr><th class="nm">Colaborador</th>${ds.map(d=>{const w=wdi(d);const fe=ferDe(d);return`<th class="${w===6?'dm':''}${S.dias[w].semFolga&&w!==6?' sf':''}${fe?' fe':''}"${fe?` title="${esc(fe.n)}"`:''}><b>${String(d.getDate()).padStart(2,'0')}</b><i>${fe?'FER':esc(S.dias[w].nome.slice(0,3))}</i></th>`}).join('')}</tr></thead>`;
   const body=S.setores.map((s,si)=>`<tr class="sec"><th colspan="${ds.length+1}"><div class="sech"><b>${esc(s.nome)}</b><span class="n">${s.pessoas.length} ${s.pessoas.length===1?'pessoa':'pessoas'}</span><button class="sb edit" data-act="padd1" data-s="${si}">+ Pessoa</button></div></th></tr>`+
     s.pessoas.map((p,pi)=>{const a=getM(ym,p.id),nf=a.filter(isF).length,nd=ds.filter((d,k)=>wdi(d)===6&&isF(a[k])).length;
-      return`<tr class="${bad.has(p.id)?'bad':''}"><th class="nm"><button class="pn" data-act="ped" data-s="${si}" data-p="${pi}">${esc(p.nome||'Sem nome')}${p.fixo?'':'<small>avulso</small>'}<em>${nf} folgas${nd?' · '+nd+' dom':''}</em></button></th>${a.map((c,k)=>{const t=T(c),w=wdi(ds[k]);
+      return`<tr class="${bad.has(p.id)?'bad':''}${p.oculto?' oc':''}"><th class="nm"><button class="pn" data-act="ped" data-s="${si}" data-p="${pi}">${esc(p.nome||'Sem nome')}${p.fixo?'':'<small>avulso</small>'}${p.oculto?'<small class="oc" title="Não sai na impressão">não imprime</small>':''}<em>${nf} folgas${nd?' · '+nd+' dom':''}</em></button></th>${a.map((c,k)=>{const t=T(c),w=wdi(ds[k]);
         return`<td class="${w===6?'dm':''}"><button class="c${!c?' vz':(!t||t.tipo==='nada'?' nada':'')}${w===6&&isF(c)?' df':''}" style="--c:${t?t.cor:'#888'};--t:${t?tink(t.cor):'#fff'}" data-act="mcell" data-id="${esc(p.id)}" data-k="${k}" aria-label="${esc(p.nome)} ${dm(ds[k])}: ${esc(t?t.nome:(c||'vazio'))}">${c?esc(c):'·'}</button></td>`}).join('')}</tr>`}).join('')).join('');
   const foot=`<tfoot><tr><th class="nm">Trabalhando</th>${ds.map((d,k)=>`<td class="${wdi(d)===6?'dm':''}">${S.turnos.filter(t=>t.tipo==='trab').map(t=>{const n=people().filter(p=>getM(ym,p.id)[k]===t.c).length;return n?`<div>${esc(t.c)} ${n}</div>`:''}).join('')||'-'}</td>`).join('')}</tr></tfoot>`;
   $('gm').innerHTML=head+'<tbody>'+body+'</tbody>'+foot;
@@ -476,7 +478,7 @@ function renderMain(){{const o=(S.obs||'').trim();$('recado').hidden=!o;$('recTx
   const head=`<thead><tr><th class="nm">Colaborador</th>${S.dias.map((d,k)=>`<th class="${WD&&k===6?'wdom':''}${WD&&ferDe(WD[k])?' fe':''}">${esc(d.nome)}${WD?`<small class="dt">${dm(WD[k])}${ferDe(WD[k])?'<br>FERIADO':''}</small>`:(d.semFolga?'<small>sem folga</small>':'')}</th>`).join('')}</tr></thead>`;
   const body=S.setores.map((s,si)=>`<tr class="sec"><th colspan="8"><div class="sech"><b>${esc(s.nome)}</b><span class="n">${s.pessoas.length} ${s.pessoas.length===1?'pessoa':'pessoas'}</span><button class="sb edit" data-act="padd1" data-s="${si}">+ Pessoa</button><button class="sb edit" data-act="sed" data-s="${si}">Editar setor</button></div></th></tr>`+
     s.pessoas.map((p,pi)=>{const pd=dd(p),n=pd.filter(isF).length;
-      return`<tr class="${bad.has(p.id)?'bad':''}"><th class="nm"><button class="pn" data-act="ped" data-s="${si}" data-p="${pi}">${esc(p.nome||'Sem nome')}${p.fixo?'':'<small>avulso</small>'}${p.fixo?`<em>${n}/${S.meta} folgas</em>`:''}</button></th>${pd.map((c,k)=>{const t=T(c);
+      return`<tr class="${bad.has(p.id)?'bad':''}${p.oculto?' oc':''}"><th class="nm"><button class="pn" data-act="ped" data-s="${si}" data-p="${pi}">${esc(p.nome||'Sem nome')}${p.fixo?'':'<small>avulso</small>'}${p.oculto?'<small class="oc" title="Não sai na impressão">não imprime</small>':''}${p.fixo?`<em>${n}/${S.meta} folgas</em>`:''}</button></th>${pd.map((c,k)=>{const t=T(c);
         return`<td><button class="c${!c?' vz':(!t||t.tipo==='nada'?' nada':'')}${WD&&k===6&&isF(c)?' df':''}" style="--c:${t?t.cor:'#888'};--t:${t?tink(t.cor):'#fff'}" data-act="${WD&&temDia(WD[k])?'wcell':'cell'}" data-s="${si}" data-p="${pi}" data-d="${k}" data-id="${esc(p.id)}" aria-label="${esc(p.nome)} ${esc(S.dias[k].nome)}: ${esc(t?t.nome:c)}">${esc(c)}</button></td>`}).join('')}</tr>`}).join('')).join('');
   const foot=`<tfoot><tr><th class="nm">Trabalhando</th>${S.dias.map((d,k)=>`<td>${S.turnos.filter(t=>t.tipo==='trab').map(t=>{const n=people().filter(p=>dd(p)[k]===t.c).length;return n?`<div>${esc(t.c)} ${n}</div>`:''}).join('')||'-'}</td>`).join('')}</tr></tfoot>`;
   $('g').innerHTML=head+'<tbody>'+body+'</tbody>'+foot;
@@ -540,6 +542,7 @@ function pSh(focus){const{s,p}=cur,P=S.setores[s].pessoas[p];
   openSh(`<h3>Colaborador</h3><label>Nome<input class="f" data-f="pnome" value="${esc(P.nome)}" maxlength="40"${focus?' autofocus':''}></label>
   <label>Setor<select class="f" data-f="pset">${S.setores.map((x,i)=>`<option value="${i}"${i===s?' selected':''}>${esc(x.nome)}</option>`).join('')}</select></label>
   <label class="ck" style="color:var(--ink);font-weight:500"><input type="checkbox" data-f="pfixo"${P.fixo?' checked':''}>Funcionário fixo (conferir o 5x2)</label>
+  <label class="ck" style="color:var(--ink);font-weight:500"><input type="checkbox" data-f="poculto"${P.oculto?' checked':''}>Não sai na impressão, no PDF nem no WhatsApp (continua na escala e na conferência)</label>
   <div><div style="font-size:14px;font-weight:600;color:var(--mut);margin-bottom:4px">Não pode folgar em (o rodízio respeita)</div><div style="display:flex;flex-wrap:wrap;gap:4px 14px">${S.dias.map((d,k)=>`<label class="ck" style="color:var(--ink);font-weight:500;min-height:36px"><input type="checkbox" data-f="pbloq" data-i="${k}"${(P.bloq||[]).includes(k)?' checked':''}>${esc(d.nome)}</label>`).join('')}</div></div>
   <div><div style="font-size:14px;font-weight:600;color:var(--mut);margin-bottom:4px">Folga fixa: sempre folga em (o rodízio respeita)</div><div style="display:flex;flex-wrap:wrap;gap:4px 14px">${S.dias.map((d,k)=>`<label class="ck" style="color:var(--ink);font-weight:500;min-height:36px"><input type="checkbox" data-f="pfixa" data-i="${k}"${(P.fixas||[]).includes(k)?' checked':''}>${esc(d.nome)}</label>`).join('')}</div></div>
   <div class="row"><button class="btn" data-act="pmv" data-v="-1">Subir</button><button class="btn" data-act="pmv" data-v="1">Descer</button></div>
@@ -556,16 +559,16 @@ let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on'
 function zapText(){
   const L=[`*ESCALA 5x2 · CANTINHO DO CHURRASCO*`];if(semTxt())L.push(`Semana: ${semTxt()}`);const WD=temSem()?wDates():null;
   L.push('',S.turnos.filter(t=>t.tipo!=='nada').map(t=>`${t.c} = ${t.nome}${t.hora?' ('+t.hora+')':''}`).join(' | '));
-  for(const s of S.setores){L.push('',`*${s.nome.toUpperCase()}*`);
-    for(const p of s.pessoas){const parts=S.turnos.filter(t=>t.tipo!=='nada').map(t=>{const pd=dd(p),d=S.dias.map((x,k)=>pd[k]===t.c?x.nome+(WD?' '+dm(WD[k]):''):null).filter(Boolean);return d.length?`${t.nome}: ${d.join(', ')}`:''}).filter(Boolean);
+  for(const s of S.setores){if(!vis(s).length)continue;L.push('',`*${s.nome.toUpperCase()}*`);
+    for(const p of vis(s)){const parts=S.turnos.filter(t=>t.tipo!=='nada').map(t=>{const pd=dd(p),d=S.dias.map((x,k)=>pd[k]===t.c?x.nome+(WD?' '+dm(WD[k]):''):null).filter(Boolean);return d.length?`${t.nome}: ${d.join(', ')}`:''}).filter(Boolean);
       if(parts.length)L.push(`• ${p.nome} — ${parts.join(' | ')}`)}}
   if(S.obs.trim())L.push('',`*RECADO:* ${S.obs.trim()}`);return L.join('\n')}
 
 function zapMes(ym){const ds=diasMes(ym);
   const L=[`*ESCALA DO MÊS · ${nomeMes(ym).toUpperCase()}*`,'*CANTINHO DO CHURRASCO*',''];
   const F=S.turnos.find(t=>t.tipo==='folga');
-  for(const s of S.setores){L.push('',`*${s.nome.toUpperCase()}*`);
-    for(const p of s.pessoas){const a=getM(ym,p.id),f=ds.filter((d,k)=>isF(a[k]));if(!f.length&&!p.fixo)continue;
+  for(const s of S.setores){if(!vis(s).length)continue;L.push('',`*${s.nome.toUpperCase()}*`);
+    for(const p of vis(s)){const a=getM(ym,p.id),f=ds.filter((d,k)=>isF(a[k]));if(!f.length&&!p.fixo)continue;
       const dom=f.filter(d=>wdi(d)===6).map(d=>d.getDate());
       L.push(`• ${p.nome} — ${f.length?'folgas: '+f.map(d=>d.getDate()).join(', '):'sem folga no mês'}${dom.length?` (domingo: ${dom.join(', ')})`:''}`)}}
   if(S.obs.trim())L.push('',`*RECADO:* ${S.obs.trim()}`);return L.join('\n')}
@@ -578,7 +581,7 @@ function loadPdf(){if(!pdfP)pdfP=loadJs('https://cdnjs.cloudflare.com/ajax/libs/
 async function makePdf(){
   const J=await loadPdf(),doc=new J({orientation:'landscape',unit:'mm',format:'a4'});
   const W=297,H=210,M=10,tx=s=>String(s).replace(/[–—]/g,'-').replace(/[^\x00-\xFF]/g,'');
-  const rows=people().length,setW=36,nmW=58,dW=(W-2*M-setW-nmW)/7;
+  const rows=people().filter(p=>!p.oculto).length,setW=36,nmW=58,dW=(W-2*M-setW-nmW)/7;
   const obs=(S.obs||'').trim();doc.setFont('helvetica','bold');doc.setFontSize(12);const oL=obs?doc.splitTextToSize(tx(obs),W-2*M-36):[];const oH=obs?Math.max(12,6+oL.length*5.4):0;
   const rh=Math.max(5.4,Math.min(8.2,(H-30-10-26-oH-S.setores.length*.4)/Math.max(rows,1)));
   const top=()=>{doc.setFillColor(18,16,18);doc.rect(0,0,W,20,'F');doc.setFillColor(200,16,46);doc.rect(0,20,W,1.4,'F');
@@ -591,10 +594,10 @@ async function makePdf(){
     const WD=temSem()?wDates():null;S.dias.forEach((d,k)=>{const x=M+setW+nmW+k*dW+dW/2;if(WD){const fe=ferDe(WD[k]);if(fe){doc.setFillColor(255,210,63);doc.rect(x-dW/2,y,dW,8,'F');doc.setTextColor(26,20,22)}doc.text(tx(d.nome),x,y+3.6,{align:'center'});doc.setFontSize(7.5);doc.setFont('helvetica',fe?'bold':'normal');doc.text(dm(WD[k])+(fe?' FERIADO':''),x,y+7.1,{align:'center'});doc.setFontSize(9.5);doc.setFont('helvetica','bold');doc.setTextColor(255,255,255);return}doc.text(tx(d.nome),x,y+(d.semFolga?4.2:5.4),{align:'center'});if(d.semFolga){doc.setFontSize(6);doc.setFont('helvetica','normal');doc.text('sem folga',x,y+7,{align:'center'});doc.setFontSize(9.5);doc.setFont('helvetica','bold')}});
     return y+8};
   let y=top();
-  for(const s of S.setores){if(!s.pessoas.length)continue;
+  for(const s of S.setores){if(!vis(s).length)continue;
     if(y+rh>H-30){doc.addPage();y=top()}
     const y0=y;let first=true;
-    s.pessoas.forEach((p,i)=>{if(y+rh>H-30){doc.addPage();y=top();first=true}
+    vis(s).forEach((p,i)=>{if(y+rh>H-30){doc.addPage();y=top();first=true}
       if(i%2){doc.setFillColor(245,242,239);doc.rect(M+setW,y,W-2*M-setW,rh,'F')}
       if(first){doc.setTextColor(200,16,46);doc.setFont('helvetica','bold');doc.setFontSize(9.5);doc.text(tx(s.nome.toUpperCase()),M+2,y+rh/2+1.3,{maxWidth:setW-3});first=false}
       doc.setTextColor(23,18,20);doc.setFont('helvetica','bold');doc.setFontSize(10);doc.text(tx(p.nome),M+setW+2,y+rh/2+1.3,{maxWidth:nmW-3});
@@ -619,12 +622,12 @@ async function makePdf(){
 async function makePdfMes(ym){
   const J=await loadPdf(),doc=new J({orientation:'landscape',unit:'mm',format:'a4'});
   const W=297,H=210,M=8,tx=s=>String(s).replace(/[–—]/g,'-').replace(/[^\x00-\xFF]/g,'');
-  const ds=diasMes(ym),n=ds.length,nmW=40,dW=(W-2*M-nmW)/n,ps=people();
+  const ds=diasMes(ym),n=ds.length,nmW=40,dW=(W-2*M-nmW)/n,ps=people().filter(p=>!p.oculto);
   const obs=(S.obs||'').trim();doc.setFont('helvetica','bold');doc.setFontSize(11);const oL=obs?doc.splitTextToSize(tx(obs),W-2*M-34):[];const oH=obs?Math.max(11,5.5+oL.length*5):0;
   doc.setFontSize(7.5);const dl=ds.filter(d=>wdi(d)===6).map(d=>{const nm=ps.filter(p=>isF(getM(ym,p.id)[ds.indexOf(d)])).map(p=>p.nome);return nm.length?`Dom ${dm(d)}: ${nm.join(', ')}`:''}).filter(Boolean);
   const fl=ds.map(d=>[d,ferDe(d)]).filter(x=>x[1]).map(([d,f])=>`${dm(d)} ${f.n} (${TIPOF[f.t]})`);
   const dL=[...(fl.length?doc.splitTextToSize(tx('FERIADOS  ·  '+fl.join('   |   ')),W-2*M):[]),...(dl.length?doc.splitTextToSize(tx('Folga de domingo  ·  '+dl.join('   |   ')),W-2*M):[])];const dH=dL.length?dL.length*3.6+2:0;
-  const units=ps.length+S.setores.filter(s=>s.pessoas.length).length*.75;
+  const units=ps.length+S.setores.filter(s=>vis(s).length).length*.75;
   const rh=Math.max(4.2,Math.min(7.2,(H-24-9-9-oH-dH-10)/Math.max(units,1)));
   const top=()=>{doc.setFillColor(18,16,18);doc.rect(0,0,W,18,'F');doc.setFillColor(200,16,46);doc.rect(0,18,W,1.2,'F');
     doc.setFont('helvetica','bold');doc.setFontSize(14);doc.setTextColor(200,16,46);doc.text('CANTINHO',M,8.5);
@@ -638,10 +641,10 @@ async function makePdfMes(ym){
       if(fe)doc.setTextColor(26,20,22);doc.setFont('helvetica',fe?'bold':'normal');doc.setFontSize(5.8);doc.text(fe?'FER':tx(S.dias[w].nome.slice(0,3)),x+dW/2,y+7.6,{align:'center'})});
     return y+9};
   let y=top();
-  for(const s of S.setores){if(!s.pessoas.length)continue;
+  for(const s of S.setores){if(!vis(s).length)continue;
     if(y+rh*1.75>H-12-oH-dH){doc.addPage();y=top()}
     doc.setFillColor(18,16,18);doc.rect(M,y,W-2*M,rh*.75,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(7.5);doc.text(tx(s.nome.toUpperCase()),M+2,y+rh*.75/2+1.1);y+=rh*.75;
-    s.pessoas.forEach((p,i)=>{if(y+rh>H-12-oH-dH){doc.addPage();y=top()}
+    vis(s).forEach((p,i)=>{if(y+rh>H-12-oH-dH){doc.addPage();y=top()}
       if(i%2){doc.setFillColor(245,242,239);doc.rect(M,y,W-2*M,rh,'F')}
       doc.setTextColor(23,18,20);doc.setFont('helvetica','bold');doc.setFontSize(Math.min(9,rh*1.5));doc.text(tx(p.nome),M+2,y+rh/2+1.1,{maxWidth:nmW-3});
       const a=getM(ym,p.id);
@@ -741,6 +744,7 @@ function field(t,ev){
   case'dommes':{const n=parseInt(v,10);if(isNaN(n))return;S.domMes=Math.max(0,Math.min(5,n));renderMain();break}
   case'meta':{const n=parseInt(v,10);if(isNaN(n))return;S.meta=Math.max(0,Math.min(7,n));renderMain();break}
   case'pnome':S.setores[cur.s].pessoas[cur.p].nome=v;renderMain();renderAj();break;
+  case'poculto':S.setores[cur.s].pessoas[cur.p].oculto=v;renderMain();break;
   case'pfixo':S.setores[cur.s].pessoas[cur.p].fixo=v;renderMain();break;
   case'pfixa':{const P=S.setores[cur.s].pessoas[cur.p],b=new Set(P.fixas||[]);v?b.add(i):b.delete(i);P.fixas=[...b].sort();renderMain();break}
   case'smin':{const X=S.setores[cur.s];if(!X.min)X.min=Array(7).fill(null);const n=parseInt(v,10);X.min[i]=isNaN(n)?null:Math.max(0,Math.min(50,n));if(X.min.every(x=>x==null))X.min=null;renderMain();break}
