@@ -256,7 +256,7 @@ function normalize(s){
   const r={semana:String(s.semana||''),meta:Number.isFinite(+s.meta)?+s.meta:2,obs:String(s.obs||'')};
   r.dias=Array.isArray(s.dias)&&s.dias.length===7?s.dias.map(d=>({nome:String(d&&d.nome||''),semFolga:!!(d&&d.semFolga)})):o.dias;
   r.turnos=Array.isArray(s.turnos)&&s.turnos.length?s.turnos.map(t=>({c:String(t.c||'?').slice(0,3),nome:String(t.nome||''),hora:String(t.hora||''),cor:/^#[0-9a-f]{6}$/i.test(t.cor)?t.cor:'#888888',tipo:['trab','folga','nada'].includes(t.tipo)?t.tipo:'trab'})):o.turnos;
-  r.setores=Array.isArray(s.setores)?s.setores.map(x=>({id:String(x.id||uid()),nome:String(x.nome||''),pessoas:(Array.isArray(x.pessoas)?x.pessoas:[]).map(p=>({id:String(p.id||uid()),nome:String(p.nome||''),fixo:p.fixo!==false,bloq:Array.isArray(p.bloq)?p.bloq.map(Number).filter(k=>k>=0&&k<7):[],dias:Array.from({length:7},(_,k)=>String((p.dias||[])[k]??'-'))}))})):o.setores;
+  r.setores=Array.isArray(s.setores)?s.setores.map(x=>({id:String(x.id||uid()),nome:String(x.nome||''),min:Array.isArray(x.min)?Array.from({length:7},(_,k)=>{const v=x.min[k];return v===null||v===''||v===undefined||isNaN(+v)?null:Math.max(0,Math.min(50,+v))}):null,pessoas:(Array.isArray(x.pessoas)?x.pessoas:[]).map(p=>({id:String(p.id||uid()),nome:String(p.nome||''),fixo:p.fixo!==false,bloq:Array.isArray(p.bloq)?p.bloq.map(Number).filter(k=>k>=0&&k<7):[],fixas:Array.isArray(p.fixas)?p.fixas.map(Number).filter(k=>k>=0&&k<7):[],dias:Array.from({length:7},(_,k)=>String((p.dias||[])[k]??'-'))}))})):o.setores;
   r.domMes=Number.isFinite(+s.domMes)?Math.max(0,Math.min(5,+s.domMes)):1;
   r.feriados=Array.isArray(s.feriados)?s.feriados.filter(f=>f&&/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(f.d)).map(f=>({d:f.d,n:String(f.n||'Feriado').slice(0,60),t:['nacional','estadual','municipal','facultativo'].includes(f.t)?f.t:'nacional'})).sort((a,b)=>a.d<b.d?-1:1):[];
   r.mensal={};if(s.mensal&&typeof s.mensal==='object')for(const[k,v]of Object.entries(s.mensal)){if(!/^[0-9]{4}-[0-9]{2}$/.test(k)||!v||typeof v!=='object')continue;r.mensal[k]={};for(const[pid,str]of Object.entries(v))if(typeof str==='string')r.mensal[k][String(pid)]=str.slice(0,200)}
@@ -274,6 +274,9 @@ const isF=c=>{const t=T(c);return!!t&&t.tipo==='folga'};
 const people=()=>S.setores.flatMap(s=>s.pessoas);
 const pById=id=>people().find(p=>p.id===id);
 const trab=()=>S.turnos.find(t=>t.tipo==='trab')||S.turnos[0];
+const ehTrab=c=>{const t=T(c);return!!t&&t.tipo==='trab'};
+const secOf=p=>S.setores.find(s=>s.pessoas.includes(p));
+function minIss(lista,nomeDia){/* lista: [{s, k, n}] */return lista}
 function check(){
   const iss=[],bad=new Set();
   for(const p of people()){if(!p.fixo)continue;
@@ -284,6 +287,8 @@ function check(){
   for(const[a,b]of S.pares){const A=pById(a),B=pById(b);if(!A||!B||A===B)continue;
     const a1=dd(A),b1=dd(B),k=S.dias.map((d,i)=>isF(a1[i])&&isF(b1[i])?d.nome:null).filter(Boolean);
     if(k.length){iss.push(`${A.nome} e ${B.nome} folgam juntos na ${k.join(', ')}`);bad.add(a);bad.add(b)}}
+  for(const p of people()){if(!p.fixo)continue;const pd=dd(p),fx=(p.fixas||[]).filter(k=>!isF(pd[k]));if(fx.length){iss.push(`${p.nome} tem folga fixa na ${fx.map(k=>S.dias[k].nome).join(', ')} e está trabalhando`);bad.add(p.id)}}
+  for(const s of S.setores){if(!s.min)continue;S.dias.forEach((d,k)=>{const mn=s.min[k];if(mn==null)return;const n=s.pessoas.filter(p=>ehTrab(dd(p)[k])).length;if(n<mn)iss.push(`${s.nome}: só ${n} trabalhando na ${d.nome} (mínimo ${mn})`)})}
   return{iss,bad};
 }
 
@@ -328,6 +333,8 @@ function checkMes(ym){
   if(semDom.length)iss.push(`Ainda sem ${S.domMes>1?S.domMes+' folgas':'folga'} de domingo no mês (${semDom.length}): ${semDom.join(', ')}`);
   for(const[a,b]of S.pares){const A=pById(a),B=pById(b);if(!A||!B||A===B)continue;const x=getM(ym,a),y=getM(ym,b);
     const k=ds.filter((d,i)=>isF(x[i])&&isF(y[i])).map(dm);if(k.length){iss.push(`${A.nome} e ${B.nome} folgam juntos em ${k.join(', ')}`);bad.add(a);bad.add(b)}}
+  for(const p of people()){if(!p.fixo||!(p.fixas||[]).length)continue;const a=getM(ym,p.id);const x=ds.filter((d,k)=>(p.fixas||[]).includes(wdi(d))&&a[k]&&!isF(a[k])).map(dm);if(x.length){iss.push(`${p.nome} tem folga fixa e está trabalhando em ${x.join(', ')}`);bad.add(p.id)}}
+  for(const s of S.setores){if(!s.min)continue;const fal=ds.map((d,k)=>{const mn=s.min[wdi(d)];if(mn==null)return null;const n=s.pessoas.filter(p=>ehTrab(getM(ym,p.id)[k])).length;return n<mn?`${dm(d)} (${n})`:null}).filter(Boolean);if(fal.length)iss.push(`${s.nome} abaixo do mínimo de pessoas: ${fal.join(', ')}`)}
   if(vaz)iss.unshift(`${vaz} dia${vaz===1?'':'s'} ainda sem preencher (com ponto)`);
   return{iss,bad};
 }
@@ -394,21 +401,53 @@ function gerarRodizio(de,ate){
   while(w<=fim){const qui=new Date(w);qui.setDate(qui.getDate()+3);const ma=mAbs(ymOf(qui));const pad=cache[ma]||(cache[ma]=padroesMes(ma,pl));
     const dom=new Date(w);dom.setDate(dom.getDate()+6);const naDom=new Set(domF[iso(dom)]||[]);
     const offPorDia=k=>S.setores.map(s=>s.pessoas.filter(p=>p.fixo&&(pad[p.id]||[]).includes(k)).length);
+    const FS={};
+    for(const p of people()){if(!p.fixo)continue;const fol=new Set(pad[p.id]||[]);
+      if(naDom.has(p.id)){const si=S.setores.findIndex(s=>s.pessoas.includes(p));const lst=[...fol].filter(k=>!(p.fixas||[]).includes(k)).sort((a,b)=>offPorDia(b)[si]-offPorDia(a)[si]||b-a);if(lst.length)fol.delete(lst[0]);else if(fol.size)fol.delete([...fol][0]);fol.add(6)}
+      FS[p.id]=fol}
+    reparar(FS,pl);
     for(const p of people()){
-      let fol=p.fixo?new Set(pad[p.id]||[]):null;
-      if(p.fixo&&naDom.has(p.id)){const si=S.setores.findIndex(s=>s.pessoas.includes(p));const lst=[...fol].sort((a,b)=>offPorDia(b)[si]-offPorDia(a)[si]||b-a);if(lst.length)fol.delete(lst[0]);fol.add(6)}
+      const fol=p.fixo?FS[p.id]:null;
       for(let k=0;k<7;k++){const d=new Date(w);d.setDate(d.getDate()+k);if(d<ini||d>fim)continue;
         const c=p.fixo?(fol.has(k)?F:codBase(p,k)):(p.dias[k]??'-');
         const ym=ymOf(d);((out[ym]||(out[ym]={}))[p.id]||(out[ym][p.id]=[]))[d.getDate()-1]=c}}
     w.setDate(w.getDate()+7)}
   for(const[ym,v]of Object.entries(out)){S.mensal[ym]={};for(const[id,a]of Object.entries(v))putM(ym,id,a)}
   return Object.keys(out).length}
+function reparar(FS,pl){
+  const fx=people().filter(p=>p.fixo&&FS[p.id]);
+  const par=id=>[pl.duo[id],...S.pares.filter(x=>x.includes(id)).map(x=>x[0]===id?x[1]:x[0])].filter(Boolean);
+  const offSec=(s,k)=>s.pessoas.filter(p=>FS[p.id]&&FS[p.id].has(k)).length;
+  const trabSec=(s,k)=>s.pessoas.filter(p=>FS[p.id]?!FS[p.id].has(k):ehTrab(p.dias[k])).length;
+  for(const p of fx){for(const f of(p.fixas||[])){if(FS[p.id].has(f))continue;FS[p.id].add(f);const s=secOf(p);
+    const rem=[...FS[p.id]].filter(k=>k!==f&&k!==6&&!(p.fixas||[]).includes(k)).sort((a,b)=>offSec(s,b)-offSec(s,a));if(rem.length)FS[p.id].delete(rem[0])}}
+  for(const s of S.setores){if(!s.min)continue;for(let k=0;k<6;k++){const mn=s.min[k];if(mn==null)continue;let g=12;
+    while(trabSec(s,k)<mn&&g--){let ok=false;
+      for(const p of s.pessoas.filter(p=>FS[p.id]&&FS[p.id].has(k)&&!(p.fixas||[]).includes(k))){
+        const js=[0,1,2,3].filter(j=>j!==k&&!FS[p.id].has(j)&&!(p.bloq||[]).includes(j)&&!S.dias[j].semFolga&&!par(p.id).some(q=>FS[q]&&FS[q].has(j))&&(s.min[j]==null||trabSec(s,j)-1>=s.min[j])).sort((a,b)=>trabSec(s,b)-trabSec(s,a));
+        if(js.length){FS[p.id].delete(k);FS[p.id].add(js[0]);ok=true;break}}
+      if(!ok)break}}}}
+function codMes(ym,id,k){const ds=diasMes(ym),a=getM(ym,id),c={};ds.forEach((d,i)=>{if(wdi(d)===k&&ehTrab(a[i]))c[a[i]]=(c[a[i]]||0)+1});const b=Object.keys(c).sort((x,y)=>c[y]-c[x])[0];return b||codBase(pById(id),k)}
+function ajustarRegras(de,ate){
+  const pl=planoRodizio(),F=(S.turnos.find(t=>t.tipo==='folga')||{}).c;let n=0;
+  const[y0,m0]=de.split('-').map(Number),[y1,m1]=ate.split('-').map(Number),ini=new Date(y0,m0-1,1),fim=new Date(y1,m1,0);
+  let w=new Date(ini);w.setDate(w.getDate()-wdi(w));
+  while(w<=fim){const ds=Array.from({length:7},(_,k)=>{const d=new Date(w);d.setDate(d.getDate()+k);return d});
+    if(ds.slice(0,4).every(d=>S.mensal[ymOf(d)])){const FS={};
+      for(const p of people())if(p.fixo)FS[p.id]=new Set(ds.map((d,k)=>S.mensal[ymOf(d)]&&isF(getM(ymOf(d),p.id)[d.getDate()-1])?k:-1).filter(k=>k>=0));
+      const antes=JSON.stringify(Object.entries(FS).map(([k,v])=>[k,[...v].sort()]));reparar(FS,pl);
+      if(JSON.stringify(Object.entries(FS).map(([k,v])=>[k,[...v].sort()]))!==antes){
+        for(const p of people()){if(!p.fixo)continue;ds.forEach((d,k)=>{if(d<ini||d>fim||!S.mensal[ymOf(d)])return;const ym=ymOf(d),a=getM(ym,p.id),i=d.getDate()-1,eraF=isF(a[i]),vaiF=FS[p.id].has(k);
+          if(eraF!==vaiF){a[i]=vaiF?F:codMes(ym,p.id,k);putM(ym,p.id,a);n++}})}}}
+    w.setDate(w.getDate()+7)}
+  return n}
 function rodSh(){const de=MES,ate=MES.slice(0,4)+'-12';
   openSh(`<h3>Rodízio automático</h3><p class="hint" style="margin:0">Monta a escala dos meses escolhidos a partir da aba Semanal:</p>
   <ul class="hint" style="margin:0;padding-left:18px"><li>Quem está nas duplas (Ajustes › Regras) troca as folgas com a dupla todo mês.</li><li>O resto de cada setor gira as folgas entre si, mês a mês.</li><li>Cada fixo ganha uma folga de domingo por mês, e nessa semana fica com só mais uma folga.</li><li>Sexta e sábado ninguém fixo folga. Duplas nunca folgam juntas.</li></ul>
   <div class="row"><label style="flex:1">De<input class="f" type="month" id="rDe" value="${de}"></label><label style="flex:1">Até<input class="f" type="month" id="rAte" value="${ate}"></label></div>
   <p class="hint" style="margin:0" id="rAviso"></p>
-  <div class="row"><button class="btn" data-act="close">Cancelar</button><button class="btn pri" data-act="rodok">Gerar</button></div>`);
+  <div class="row"><button class="btn" data-act="close">Cancelar</button><button class="btn" data-act="rodaj">Só ajustar às regras</button><button class="btn pri" data-act="rodok">Gerar</button></div>
+  <p class="hint" style="margin:0">"Só ajustar às regras" mantém a escala desses meses e mexe só no necessário para cumprir folgas fixas e mínimos por setor.</p>`);
   const av=()=>{const a=$('rDe').value,b=$('rAte').value;if(!a||!b)return;let n=0;for(let k=0;mAbs(addM(a,k))<=mAbs(b);k++)if(S.mensal[addM(a,k)])n++;$('rAviso').textContent=n?`Atenção: ${n} ${n===1?'mês já tem':'meses já têm'} escala e ${n===1?'vai ser substituído':'vão ser substituídos'}. Dá para voltar com Desfazer.`:''};
   $('rDe').addEventListener('input',av);$('rAte').addEventListener('input',av);av()}
 
@@ -502,10 +541,12 @@ function pSh(focus){const{s,p}=cur,P=S.setores[s].pessoas[p];
   <label>Setor<select class="f" data-f="pset">${S.setores.map((x,i)=>`<option value="${i}"${i===s?' selected':''}>${esc(x.nome)}</option>`).join('')}</select></label>
   <label class="ck" style="color:var(--ink);font-weight:500"><input type="checkbox" data-f="pfixo"${P.fixo?' checked':''}>Funcionário fixo (conferir o 5x2)</label>
   <div><div style="font-size:14px;font-weight:600;color:var(--mut);margin-bottom:4px">Não pode folgar em (o rodízio respeita)</div><div style="display:flex;flex-wrap:wrap;gap:4px 14px">${S.dias.map((d,k)=>`<label class="ck" style="color:var(--ink);font-weight:500;min-height:36px"><input type="checkbox" data-f="pbloq" data-i="${k}"${(P.bloq||[]).includes(k)?' checked':''}>${esc(d.nome)}</label>`).join('')}</div></div>
+  <div><div style="font-size:14px;font-weight:600;color:var(--mut);margin-bottom:4px">Folga fixa: sempre folga em (o rodízio respeita)</div><div style="display:flex;flex-wrap:wrap;gap:4px 14px">${S.dias.map((d,k)=>`<label class="ck" style="color:var(--ink);font-weight:500;min-height:36px"><input type="checkbox" data-f="pfixa" data-i="${k}"${(P.fixas||[]).includes(k)?' checked':''}>${esc(d.nome)}</label>`).join('')}</div></div>
   <div class="row"><button class="btn" data-act="pmv" data-v="-1">Subir</button><button class="btn" data-act="pmv" data-v="1">Descer</button></div>
   <div class="row"><button class="del" data-act="prm">Excluir colaborador</button><button class="btn pri" data-act="close">Pronto</button></div>`)}
 function sSh(focus){const{s}=cur,X=S.setores[s];
   openSh(`<h3>Setor</h3><label>Nome do setor<input class="f" data-f="snome" value="${esc(X.nome)}" maxlength="30"${focus?' autofocus':''}></label>
+  <div><div style="font-size:14px;font-weight:600;color:var(--mut);margin-bottom:6px">Mínimo de pessoas trabalhando (em branco = sem regra)</div><div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px">${S.dias.map((d,k)=>`<label style="font-size:12px;text-align:center">${esc(d.nome)}<input class="f" type="number" min="0" max="50" inputmode="numeric" data-f="smin" data-i="${k}" value="${X.min&&X.min[k]!=null?X.min[k]:''}" style="text-align:center;padding:0 4px"></label>`).join('')}</div></div>
   <div class="row"><button class="btn" data-act="smv" data-v="-1">Subir</button><button class="btn" data-act="smv" data-v="1">Descer</button></div>
   <div class="row"><button class="del" data-act="srm">Excluir setor${X.pessoas.length?' e '+X.pessoas.length+' pessoas':''}</button><button class="btn pri" data-act="close">Pronto</button></div>`)}
 function arm(b,fn){if(b.classList.contains('arm')){fn()}else{b.classList.add('arm');b.dataset.t=b.textContent;b.textContent='Toque de novo para confirmar';setTimeout(()=>{if(b.isConnected){b.classList.remove('arm');b.textContent=b.dataset.t}},3500)}}
@@ -641,6 +682,7 @@ async function act(a,b){
   case'mprev':case'mnext':MES=addM(MES,a==='mprev'?-1:1);try{localStorage.setItem('escalaMes',MES)}catch(e){}renderMain();break;
   case'mfill':{const go=()=>{const ym=MES;mut(()=>{S.mensal[ym]={};people().forEach(p=>putM(ym,p.id,fromWeekly(ym,p)))});toast('Mês preenchido com a escala semanal. Toque nos dias para ajustar.')};if(S.mensal[MES])arm(b,go);else go();break}
   case'rodizio':if(RO)return;rodSh();break;
+  case'rodaj':{const a=$('rDe').value,z=$('rAte').value;if(!a||!z||mAbs(z)<mAbs(a)){toast('Escolha o mês inicial e o final.');break}let n=0;mut(()=>{n=ajustarRegras(a,z)});closeSh();toast(n?`Ajustado: ${n} ${n===1?'dia trocado':'dias trocados'}.`:'Já estava tudo dentro das regras.');break}
   case'rodok':{const a=$('rDe').value,z=$('rAte').value;if(!a||!z||mAbs(z)<mAbs(a)){toast('Escolha o mês inicial e o final.');break}
     if(mAbs(z)-mAbs(a)>23){toast('Gere no máximo 24 meses de cada vez.');break}
     let n=0;mut(()=>{n=gerarRodizio(a,z)});closeSh();if(mAbs(MES)<mAbs(a)||mAbs(MES)>mAbs(z)){MES=a;renderMain()}toast(`Rodízio gerado: ${n} ${n===1?'mês':'meses'}.`);break}
@@ -700,6 +742,8 @@ function field(t,ev){
   case'meta':{const n=parseInt(v,10);if(isNaN(n))return;S.meta=Math.max(0,Math.min(7,n));renderMain();break}
   case'pnome':S.setores[cur.s].pessoas[cur.p].nome=v;renderMain();renderAj();break;
   case'pfixo':S.setores[cur.s].pessoas[cur.p].fixo=v;renderMain();break;
+  case'pfixa':{const P=S.setores[cur.s].pessoas[cur.p],b=new Set(P.fixas||[]);v?b.add(i):b.delete(i);P.fixas=[...b].sort();renderMain();break}
+  case'smin':{const X=S.setores[cur.s];if(!X.min)X.min=Array(7).fill(null);const n=parseInt(v,10);X.min[i]=isNaN(n)?null:Math.max(0,Math.min(50,n));if(X.min.every(x=>x==null))X.min=null;renderMain();break}
   case'pbloq':{const P=S.setores[cur.s].pessoas[cur.p],b=new Set(P.bloq||[]);v?b.add(i):b.delete(i);P.bloq=[...b].sort();renderMain();break}
   case'pset':{const to=+v,[P]=S.setores[cur.s].pessoas.splice(cur.p,1);S.setores[to].pessoas.push(P);cur={s:to,p:S.setores[to].pessoas.length-1};renderMain();break}
   case'snome':S.setores[cur.s].nome=v;render();break;
