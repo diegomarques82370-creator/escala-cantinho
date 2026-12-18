@@ -259,6 +259,7 @@ function normalize(s){
   r.turnos=Array.isArray(s.turnos)&&s.turnos.length?s.turnos.map(t=>({c:String(t.c||'?').slice(0,3),nome:String(t.nome||''),hora:String(t.hora||''),cor:/^#[0-9a-f]{6}$/i.test(t.cor)?t.cor:'#888888',tipo:['trab','folga','nada'].includes(t.tipo)?t.tipo:'trab'})):o.turnos;
   r.setores=Array.isArray(s.setores)?s.setores.map(x=>({id:String(x.id||uid()),nome:String(x.nome||''),min:Array.isArray(x.min)?Array.from({length:7},(_,k)=>{const v=x.min[k];return v===null||v===''||v===undefined||isNaN(+v)?null:Math.max(0,Math.min(50,+v))}):null,pessoas:(Array.isArray(x.pessoas)?x.pessoas:[]).map(p=>({id:String(p.id||uid()),nome:String(p.nome||''),fixo:p.fixo!==false,bloq:Array.isArray(p.bloq)?p.bloq.map(Number).filter(k=>k>=0&&k<7):[],fixas:Array.isArray(p.fixas)?p.fixas.map(Number).filter(k=>k>=0&&k<7):[],oculto:!!p.oculto,dias:Array.from({length:7},(_,k)=>String((p.dias||[])[k]??'-'))}))})):o.setores;
   r.domMes=Number.isFinite(+s.domMes)?Math.max(0,Math.min(5,+s.domMes)):1;
+  r.migr=Array.isArray(s.migr)?s.migr.filter(x=>typeof x==='string').slice(0,50):[];
   r.feriados=Array.isArray(s.feriados)?s.feriados.filter(f=>f&&/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(f.d)).map(f=>({d:f.d,n:String(f.n||'Feriado').slice(0,60),t:['nacional','estadual','municipal','facultativo'].includes(f.t)?f.t:'nacional'})).sort((a,b)=>a.d<b.d?-1:1):[];
   r.mensal={};if(s.mensal&&typeof s.mensal==='object')for(const[k,v]of Object.entries(s.mensal)){if(!/^[0-9]{4}-[0-9]{2}$/.test(k)||!v||typeof v!=='object')continue;r.mensal[k]={};for(const[pid,str]of Object.entries(v))if(typeof str==='string')r.mensal[k][String(pid)]=str.slice(0,200)}
   r.pares=Array.isArray(s.pares)?s.pares.filter(p=>Array.isArray(p)&&p.length===2).map(p=>[String(p[0]),String(p[1])]):[];
@@ -526,10 +527,22 @@ async function flush(){if(!PIN)return;if(saving){again=true;return}const j=JSON.
   finally{saving=false;if(again){again=false;flush()}}}
 async function pull(){if(dirty||saving)return;
   try{const r=await (await fetch(API)).json();if(dirty||saving)return;
-    if(r.ok&&r.json&&r.json!==last){S=normalize(JSON.parse(r.json));last=r.json;cache();if(sbg.hidden)render();else renderMain()}
+    if(r.ok&&r.json&&r.json!==last){S=normalize(JSON.parse(r.json));last=r.json;cache();if(sbg.hidden)render();else renderMain();migrar()}
     else if(r.ok&&!r.json&&PIN){dirty=true;flush();return}
     if(!dirty)status(PIN?'Salvo online':'Online · toque para pôr a senha',PIN?'ok':'warn')}
   catch(e){status('Sem internet · mostrando a cópia do aparelho','warn')}}
+/* ajustes pedidos pelo dono, aplicados uma vez no aparelho com senha */
+function migrar(){if(!PIN)return;const m=S.migr||(S.migr=[]);let mudou=false;
+  if(!m.includes('sem-domingo-2026-12')){
+    if(S.domMes>0||!S.dias[6].semFolga){snap();S.domMes=0;S.dias[6].semFolga=true;if(Object.keys(S.mensal).some(k=>k.startsWith('2027-')))ajustarRegras('2027-01','2027-12')}
+    m.push('sem-domingo-2026-12');mudou=true}
+  if(!m.includes('diego-2026-12')){
+    if(!people().some(p=>p.nome.trim().toLowerCase()==='diego')){snap();
+      const s=S.setores.find(x=>/gest|ger/i.test(x.nome))||S.setores[S.setores.length-1];
+      const d={id:uid(),nome:'Diego',fixo:false,bloq:[],fixas:[],oculto:false,dias:S.dias.map((x,k)=>trab().c)};
+      s.pessoas.unshift(d);for(const ym of Object.keys(S.mensal))putM(ym,d.id,diasMes(ym).map(()=>trab().c))}
+    m.push('diego-2026-12');mudou=true}
+  if(mudou){render();save()}}
 function askPin(msg){openSh(`<h3>Senha para salvar</h3><p class="hint" style="margin:0">Digite a senha de 4 números para salvar a escala online. Ela fica guardada neste aparelho.</p>
   <label>Senha<input class="f" id="pinIn" type="password" inputmode="numeric" maxlength="4" autocomplete="off" autofocus></label>${msg?`<p class="hint" style="margin:0;color:var(--red2)">${esc(msg)}</p>`:''}
   <div class="row"><button class="btn" data-act="close">Agora não</button><button class="btn pri" data-act="pinok">Entrar</button></div>`)}
@@ -725,7 +738,7 @@ async function act(a,b){
   case'undo':if(!U.length)return;S=normalize(JSON.parse(U.pop()));render();save();closeSh();break;
   case'pin':if(!PIN)askPin();break;
   case'pinok':{const v=($('pinIn').value||'').trim();if(!/^[0-9]{4}$/.test(v)){askPin('A senha tem 4 números.');break}
-    b.disabled=true;try{const r=await post({acao:'checar',pin:v});if(r.ok){PIN=v;try{localStorage.setItem('escalaPin',v)}catch(e){}closeSh();toast('Pronto! Agora salva online.');if(dirty)flush();else pull()}else askPin('Senha errada.')}catch(e){askPin('Sem internet. Tente de novo.')}break}
+    b.disabled=true;try{const r=await post({acao:'checar',pin:v});if(r.ok){PIN=v;try{localStorage.setItem('escalaPin',v)}catch(e){}closeSh();toast('Pronto! Agora salva online.');if(dirty)flush();else pull();migrar()}else askPin('Senha errada.')}catch(e){askPin('Sem internet. Tente de novo.')}break}
   case'trocapin':{const v=($('novaPin').value||'').trim();if(!/^[0-9]{4}$/.test(v)){toast('A nova senha tem que ter 4 números.');break}
     if(!PIN){askPin();break}try{const r=await post({acao:'senha',pin:PIN,nova:v});if(r.ok){PIN=v;try{localStorage.setItem('escalaPin',v)}catch(e){}$('novaPin').value='';toast('Senha trocada. Use a nova nos outros aparelhos.')}else toast(r.erro==='senha'?'A senha atual deste aparelho está errada.':'Não deu para trocar.')}catch(e){toast('Sem internet.')}break}
   case'sair':PIN=null;try{localStorage.removeItem('escalaPin')}catch(e){}status('Online · toque para pôr a senha','warn');toast('Senha removida deste aparelho.');break;
