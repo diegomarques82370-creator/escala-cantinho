@@ -325,20 +325,21 @@ try{const v=localStorage.getItem('escalaView');if(v==='mes')VIEW='mes';const m=l
 if(location.hash==='#mensal')VIEW='mes';else if(location.hash==='#semanal')VIEW='sem';
 function checkMes(ym){
   const iss=[],bad=new Set(),ds=diasMes(ym);if(!S.mensal[ym])return{iss,bad};
+  const fxs=people().filter(p=>p.fixo),fech=new Set(ds.map((d,k)=>fxs.length&&fxs.every(p=>isF(getM(ym,p.id)[k]))?k:-1).filter(k=>k>=0));
   let vaz=0;
   const semDom=[];
   for(const p of people()){const a=getM(ym,p.id);vaz+=a.filter(c=>!c).length;if(!p.fixo)continue;
     const sw=[];for(let k=0;k+6<ds.length;k++){if(wdi(ds[k])!==0)continue;const n=a.slice(k,k+7).filter(isF).length;if(n!==metaP(p))sw.push(`${dm(ds[k])} a ${dm(ds[k+6])} (${n})`)}
     if(sw.length){iss.push(`${p.nome}: semana com folgas diferente de ${metaP(p)} — ${sw.join('; ')}`);bad.add(p.id)}
-    const blk=ds.filter((d,k)=>isF(a[k])&&S.dias[wdi(d)].semFolga&&!(wdi(d)===6&&S.domMes>0)).map(dm);
+    const blk=ds.filter((d,k)=>isF(a[k])&&!fech.has(k)&&S.dias[wdi(d)].semFolga&&!(wdi(d)===6&&S.domMes>0)).map(dm);
     if(blk.length){iss.push(`${p.nome} está de folga em dia sem folga: ${blk.join(', ')}`);bad.add(p.id)}
     const bq=ds.filter((d,k)=>isF(a[k])&&(p.bloq||[]).includes(wdi(d))).map(dm);if(bq.length){iss.push(`${p.nome} folga em dia que não pode: ${bq.join(', ')}`);bad.add(p.id)}
     if(S.domMes>0){const nd=ds.filter((d,k)=>wdi(d)===6&&isF(a[k])).length;if(nd<S.domMes){semDom.push(p.nome);bad.add(p.id)}}}
   if(semDom.length)iss.push(`Ainda sem ${S.domMes>1?S.domMes+' folgas':'folga'} de domingo no mês (${semDom.length}): ${semDom.join(', ')}`);
   for(const[a,b]of S.pares){const A=pById(a),B=pById(b);if(!A||!B||A===B)continue;const x=getM(ym,a),y=getM(ym,b);
-    const k=ds.filter((d,i)=>isF(x[i])&&isF(y[i])).map(dm);if(k.length){iss.push(`${A.nome} e ${B.nome} folgam juntos em ${k.join(', ')}`);bad.add(a);bad.add(b)}}
+    const k=ds.filter((d,i)=>!fech.has(i)&&isF(x[i])&&isF(y[i])).map(dm);if(k.length){iss.push(`${A.nome} e ${B.nome} folgam juntos em ${k.join(', ')}`);bad.add(a);bad.add(b)}}
   for(const p of people()){if(!p.fixo||!(p.fixas||[]).length)continue;const a=getM(ym,p.id);const x=ds.filter((d,k)=>(p.fixas||[]).includes(wdi(d))&&a[k]&&!isF(a[k])).map(dm);if(x.length){iss.push(`${p.nome} tem folga fixa e está trabalhando em ${x.join(', ')}`);bad.add(p.id)}}
-  for(const s of S.setores){if(!s.min)continue;const fal=ds.map((d,k)=>{const mn=s.min[wdi(d)];if(mn==null)return null;const n=s.pessoas.filter(p=>ehTrab(getM(ym,p.id)[k])).length;return n<mn?`${dm(d)} (${n})`:null}).filter(Boolean);if(fal.length)iss.push(`${s.nome} abaixo do mínimo de pessoas: ${fal.join(', ')}`)}
+  for(const s of S.setores){if(!s.min)continue;const fal=ds.map((d,k)=>{const mn=s.min[wdi(d)];if(mn==null||fech.has(k))return null;const n=s.pessoas.filter(p=>ehTrab(getM(ym,p.id)[k])).length;return n<mn?`${dm(d)} (${n})`:null}).filter(Boolean);if(fal.length)iss.push(`${s.nome} abaixo do mínimo de pessoas: ${fal.join(', ')}`)}
   if(vaz)iss.unshift(`${vaz} dia${vaz===1?'':'s'} ainda sem preencher (com ponto)`);
   return{iss,bad};
 }
