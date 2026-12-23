@@ -830,6 +830,8 @@ pull();setInterval(()=>{if(document.visibilityState==='visible')pull()},45000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pull()});
 $('st').dataset.act='pin';$('st').style.cursor='pointer';
 $('fimp').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const o=JSON.parse(await f.text());if(!o||!Array.isArray(o.setores))throw 0;mut(()=>{S=normalize(o)},1);toast('Escala carregada do backup.')}catch(x){toast('Esse arquivo não é um backup da escala.')}e.target.value=''});
+/* acesso para manutenção */
+window._app={get S(){return S},set S(v){S=v},gerarRodizio,ajustarRegras,checkMes,people,render:()=>render(),save:()=>save(),snap:()=>snap()};
 }
 </script>
 </body>
